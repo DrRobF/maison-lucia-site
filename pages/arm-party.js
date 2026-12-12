@@ -1,9 +1,161 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
 
-// Add real product photography here as it becomes available.
-// Each entry: { name, image, alt, description, category }
-const pieces = [];
+// Editorial gallery labels describe photographed designs, not confirmed SKU names.
+const pieces = [
+  {
+    "name": "Ocean Stack",
+    "category": "Coastal Blues",
+    "alt": "Colorful layered bracelets beside turquoise water",
+    "image": "/arm-party/photos/ocean-stack.webp"
+  },
+  {
+    "name": "Cobalt Eye",
+    "category": "Coastal Blues",
+    "alt": "Cobalt blue marbled beads with a blue eye charm",
+    "image": "/arm-party/photos/cobalt-eye.webp"
+  },
+  {
+    "name": "Color & Pearl",
+    "category": "Pearls & Gold",
+    "alt": "White pearl-like beads with colorful accents and charms",
+    "image": "/arm-party/photos/colorful-pearls.webp"
+  },
+  {
+    "name": "Blue Lagoon",
+    "category": "Coastal Blues",
+    "alt": "Layered blue and turquoise bracelets with gold-tone accents",
+    "image": "/arm-party/photos/blue-lagoon.webp"
+  },
+  {
+    "name": "Turquoise Charm",
+    "category": "Charms & Symbols",
+    "alt": "Turquoise-colored beads with an ornate gold-tone hand charm",
+    "image": "/arm-party/photos/turquoise-hamsa.webp"
+  },
+  {
+    "name": "Dragonfly Coast",
+    "category": "Coastal Blues",
+    "alt": "White and turquoise-colored bead strands with dragonfly charms",
+    "image": "/arm-party/photos/dragonfly-coast.webp"
+  },
+  {
+    "name": "Sea Glass Colors",
+    "category": "Coastal Blues",
+    "alt": "Teal and clear bead bracelets on a blue botanical backdrop",
+    "image": "/arm-party/photos/sea-glass.webp"
+  },
+  {
+    "name": "Seaside Muse",
+    "category": "Coastal Blues",
+    "alt": "Bracelet stack beside a seashell and blue water",
+    "image": "/arm-party/photos/seaside-muse.webp"
+  },
+  {
+    "name": "Pastel Party",
+    "category": "Statement Stacks",
+    "alt": "Pastel beads and a gold-tone hand charm",
+    "image": "/arm-party/photos/pastel-charm.webp"
+  },
+  {
+    "name": "Metallic Muse",
+    "category": "Pearls & Gold",
+    "alt": "Purple, white and metallic-tone layered bracelets",
+    "image": "/arm-party/photos/metallic-muse.webp"
+  },
+  {
+    "name": "Sunflower Glow",
+    "category": "Statement Stacks",
+    "alt": "Purple bead bracelet displayed on a yellow sunflower",
+    "image": "/arm-party/photos/sunflower-purple.webp"
+  },
+  {
+    "name": "Crimson & Gold",
+    "category": "Pearls & Gold",
+    "alt": "Red beads, pearl-like beads and a gold-tone bangle",
+    "image": "/arm-party/photos/red-gold.webp"
+  },
+  {
+    "name": "Afternoon Stack",
+    "category": "Statement Stacks",
+    "alt": "Layered bracelets in metallic, blue and cream tones",
+    "image": "/arm-party/photos/afternoon-stack.webp"
+  },
+  {
+    "name": "Garden of Charms",
+    "category": "Charms & Symbols",
+    "alt": "Colorful charm bracelets displayed on a pink plate",
+    "image": "/arm-party/photos/pink-plate.webp"
+  },
+  {
+    "name": "Ocean Eye",
+    "category": "Coastal Blues",
+    "alt": "White, clear and blue bracelets with an eye charm",
+    "image": "/arm-party/photos/ocean-eye.webp"
+  },
+  {
+    "name": "Midnight & Gold",
+    "category": "Statement Stacks",
+    "alt": "Black beads and gold-tone hand charm and bangle",
+    "image": "/arm-party/photos/midnight-gold.webp"
+  },
+  {
+    "name": "Gilded Eye",
+    "category": "Charms & Symbols",
+    "alt": "Clear bead bracelet with blue eye charm on an ornate plate",
+    "image": "/arm-party/photos/gilded-eye.webp"
+  },
+  {
+    "name": "Sunflower Pearl",
+    "category": "Pearls & Gold",
+    "alt": "White bead bracelet with blue accent beside a sunflower",
+    "image": "/arm-party/photos/sunflower-pearl.webp"
+  },
+  {
+    "name": "Owl & Moon",
+    "category": "Charms & Symbols",
+    "alt": "Gold-tone owl and moon-like charms with teal and white beads",
+    "image": "/arm-party/photos/owl-moon.webp"
+  },
+  {
+    "name": "Pink Sunshine",
+    "category": "Statement Stacks",
+    "alt": "Pink and yellow beads with a bold pink accent",
+    "image": "/arm-party/photos/pink-sunshine.webp"
+  },
+  {
+    "name": "Carnival Colors",
+    "category": "Statement Stacks",
+    "alt": "Red, yellow and blue beads with a gold-tone hand charm",
+    "image": "/arm-party/photos/carnival.webp"
+  },
+  {
+    "name": "Elephant & Owl",
+    "category": "Charms & Symbols",
+    "alt": "Gold-tone elephant and owl charms with warm and white beads",
+    "image": "/arm-party/photos/elephant-owl.webp"
+  },
+  {
+    "name": "Pink Owl",
+    "category": "Statement Stacks",
+    "alt": "Bright pink and white bracelets with a gold-tone owl charm",
+    "image": "/arm-party/photos/pink-owl.webp"
+  },
+  {
+    "name": "Turquoise Pendant",
+    "category": "Charms & Symbols",
+    "alt": "Ornate gold-tone pendant with turquoise-colored center",
+    "image": "/arm-party/photos/turquoise-pendant.webp"
+  },
+  {
+    "name": "Heart Pendant",
+    "category": "Charms & Symbols",
+    "alt": "Faceted pink and blue heart pendant",
+    "image": "/arm-party/photos/heart-pendant.webp"
+  }
+];
+const categories = ["All", "Coastal Blues", "Pearls & Gold", "Statement Stacks", "Charms & Symbols"];
+const instagram = "https://www.instagram.com/armpartymiami/";
 
 const looks = [
   { number: "01", name: "Barefoot & Beautiful", label: "THE COASTAL EDIT", description: "Salt air, sun-kissed skin and a little color. Effortless style for days that drift into evenings.", type: "coast" },
@@ -11,40 +163,13 @@ const looks = [
   { number: "03", name: "After Hours", label: "THE EVENING EDIT", description: "A little drama, a little glamour. For candlelit dinners, dressed-up nights and everything worth celebrating.", type: "night" },
 ];
 
-function JewelryArt({ type = "hero" }) {
-  const dark = type === "night";
-  const coast = type === "coast";
-  const day = type === "day";
-  const id = "ap-" + type;
-  const colors = dark ? ["#f1d9a4","#bd9361","#f9efdb"] : coast ? ["#e8c798","#f8eee0","#208d8b"] : day ? ["#aa7843","#dbaaa0","#fff5df"] : ["#e5c48e","#fff0cf","#58b0a9"];
-  return (
-    <svg viewBox="0 0 600 560" role="img" aria-label="Decorative abstract jewelry illustration, not a product photograph" className="ap-art">
-      <defs>
-        <linearGradient id={id+"-metal"} x1="0" y1="0" x2="1" y2="1"><stop stopColor={colors[0]}/><stop offset=".28" stopColor={colors[1]}/><stop offset=".5" stopColor="#a2773e"/><stop offset=".75" stopColor={colors[1]}/><stop offset="1" stopColor={colors[0]}/></linearGradient>
-        <radialGradient id={id+"-light"}><stop stopColor="#fff5dc" stopOpacity={dark?".17":".65"}/><stop offset="1" stopColor="#fff5dc" stopOpacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="300" cy="270" rx="270" ry="250" fill={"url(#"+id+"-light)"}/>
-      <g fill="none" stroke={dark?"#d7b877":"#f5e7c8"} opacity=".33" strokeWidth="1">
-        <circle cx="300" cy="280" r="218"/><circle cx="300" cy="280" r="239"/>
-        <path d="M-20 410 Q170 270 340 412 T650 392 M-20 429 Q170 289 340 431 T650 411"/>
-      </g>
-      <g transform={coast?"rotate(-24 300 280)":day?"rotate(17 300 280)":"rotate(-22 300 280)"}>
-        <ellipse cx="300" cy="264" rx="169" ry="112" fill="none" stroke="#173c3a" opacity=".18" strokeWidth="19" transform="translate(5 9)"/>
-        <ellipse cx="300" cy="264" rx="169" ry="112" fill="none" stroke={"url(#"+id+"-metal)"} strokeWidth="13"/>
-        <ellipse cx="300" cy="289" rx="153" ry="106" fill="none" stroke={colors[2]} strokeWidth="9" strokeDasharray="1 17" strokeLinecap="round"/>
-        <ellipse cx="300" cy="313" rx="144" ry="98" fill="none" stroke={"url(#"+id+"-metal)"} strokeWidth="6"/>
-        <ellipse cx="300" cy="313" rx="144" ry="98" fill="none" stroke={colors[1]} strokeWidth="1.5" opacity=".9"/>
-        <path d="M300 410 v22" stroke={colors[0]} strokeWidth="3"/>
-        <path d="M300 430 l13 17 -13 19 -13-19z" fill={"url(#"+id+"-metal)"}/>
-      </g>
-      <g stroke={dark?"#e9d9b4":"#fff6e2"} strokeWidth="1.5" fill="none" opacity=".9"><path d="M459 120v42m-21-21h42M142 390v30m-15-15h30M418 431v22m-11-11h22"/></g>
-    </svg>
-  );
-}
-
 export default function ArmParty() {
   const [showMarket, setShowMarket] = useState(true);
   const [shareStatus, setShareStatus] = useState("");
+  const [category, setCategory] = useState("All");
+  const visiblePieces = category === "All" ? pieces : pieces.filter(piece => piece.category === category);
+  const editPhotos = {coast:"seaside-muse",day:"pastel-charm",night:"midnight-gold"};
+  const editAlts = {coast:"Jewelry beside a seashell and turquoise water",day:"Pastel charm bracelets",night:"Black and gold-tone bracelet stack"};
   useEffect(() => {
     setShowMarket(Date.now() < Date.parse("2026-12-14T00:00:00-05:00"));
   }, []);
@@ -64,6 +189,7 @@ export default function ArmParty() {
         <meta property="og:title" content="Arm Party | Handmade Jewelry"/>
         <meta property="og:description" content="Coastal soul. A little sparkle. A lot of you."/>
         <meta property="og:type" content="website"/>
+        <meta property="og:image" content="https://www.maisonluciallc.com/arm-party/photos/ocean-stack.webp"/>
         <meta property="og:url" content="https://maisonluciallc.com/arm-party"/>
         <meta name="theme-color" content="#174b48"/>
         <link rel="canonical" href="https://maisonluciallc.com/arm-party"/>
@@ -87,23 +213,28 @@ export default function ArmParty() {
           </div>
           <div className="ap-hero-visual">
             <div className="ap-visual-caption">THE ART OF ADORNMENT <span>01 — 03</span></div>
-            <JewelryArt/>
+            <img className="ap-hero-photo" src="/arm-party/photos/ocean-stack.webp" alt="Arm Party bracelets layered on a wrist beside turquoise ocean water" fetchPriority="high"/>
             <div className="ap-visual-bottom"><span>Sunlight to starlight.</span><small>COASTAL SOUL / EVERYDAY GLAMOUR</small></div>
           </div>
         </section>
         <div className="ap-marquee"><span>HANDMADE WITH LOVE</span><b>✧</b><span>EFFORTLESSLY YOU</span><b>✧</b><span>BEACH TO BLACK TIE</span><b>✧</b><span>MADE TO BE WORN</span></div>
         <section className="ap-edits" id="edits">
           <div className="ap-section-top"><div><div className="ap-kicker">THE ARM PARTY MOOD</div><h2>Dress for <em>the moment.</em></h2></div><p>One style doesn't fit every day. Explore three moods, from ocean breezes to evening elegance.</p></div>
-          <div className="ap-grid">{looks.map(look => <article className="ap-edit" key={look.type}><div className={"ap-edit-image "+look.type}><div className="ap-card-label">{look.label}<span>{look.number}</span></div><JewelryArt type={look.type}/><div className="ap-card-note">STYLE INSPIRATION</div></div><h3>{look.name}</h3><p>{look.description}</p></article>)}</div>
+          <div className="ap-grid">{looks.map(look => <article className="ap-edit" key={look.type}><div className={"ap-edit-image "+look.type}><div className="ap-card-label">{look.label}<span>{look.number}</span></div><img className="ap-edit-photo" src={"/arm-party/photos/"+editPhotos[look.type]+".webp"} alt={editAlts[look.type]} loading="lazy"/><div className="ap-card-note">ARM PARTY JEWELRY</div></div><h3>{look.name}</h3><p>{look.description}</p></article>)}</div>
         </section>
         <section className="ap-collection" id="collection">
-          <div className="ap-kicker">THE JEWELRY BOX</div><h2>Something beautiful <em>is coming.</em></h2>
-          {pieces.length ? <div className="ap-grid">{pieces.map(piece=><article className="ap-product" key={piece.name}><img src={piece.image} alt={piece.alt}/><div className="ap-kicker">{piece.category}</div><h3>{piece.name}</h3><p>{piece.description}</p></article>)}</div> : <><p>We're getting our handmade pieces ready for their online debut. Our gallery will be filled with real Arm Party jewelry as the collection arrives.</p><div className="ap-divider"><span/>✧<span/></div><button className="ap-outline" onClick={share}>Save or share Arm Party ↗</button></>}
+          <div className="ap-kicker">THE JEWELRY BOX</div><h2>Find your <em>kind of sparkle.</em></h2>
+          <p>Explore real Arm Party designs — ocean-inspired color, playful charms, luminous beads and statement stacks. A little inspiration for every mood.</p>
+          <div className="ap-filters" role="group" aria-label="Filter jewelry gallery">{categories.map(item => <button key={item} type="button" aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div>
+          <div className="ap-gallery-count" aria-live="polite">{visiblePieces.length} gallery photographs</div>
+          <div className="ap-grid ap-photo-grid">{visiblePieces.map(piece=><article className="ap-product" key={piece.image}><a href={piece.image} target="_blank" rel="noopener noreferrer" aria-label={"View larger photo: "+piece.name}><img src={piece.image} alt={piece.alt} width="373" height="495" loading="lazy"/></a><div className="ap-kicker">{piece.category}</div><h3>{piece.name}</h3></article>)}</div>
+          <p className="ap-gallery-note">A gallery of current and past designs. Ask us about availability and pricing.</p>
+          <a className="ap-button" href={instagram} target="_blank" rel="noopener noreferrer">See more & message us on Instagram <span>↗</span></a>
         </section>
         {showMarket && <section className="ap-market" id="market"><div><div className="ap-kicker">COME SAY HELLO</div><h2>Let's make it <em>an Arm Party.</em></h2><p>Find us at a local Vero Beach market on Sunday, December 13. Come discover our handmade jewelry in person, find your favorites and meet the people behind the brand.</p></div><div className="ap-market-date"><span>SUNDAY</span><strong>13</strong><span>DECEMBER · VERO BEACH</span></div></section>}
         <section className="ap-story" id="story"><div className="ap-story-art"><div>Arm Party</div><span>A LITTLE SPARKLE GOES A LONG WAY.</span></div><div className="ap-story-copy"><div className="ap-kicker">OUR STORY</div><h2>Jewelry with <em>a personality.</em></h2><p>Arm Party is our handmade jewelry brand, rooted in the playful, beautiful spirit of coastal Florida. We believe getting dressed should feel like an expression of who you are, not a set of rules.</p><p>Wear what makes you smile. Mix the pieces you love. Make the everyday feel like a special occasion.</p><a className="ap-text-link" href="#collection">Discover the collection ↗</a></div></section>
       </main>
-      <footer className="ap-footer"><a className="ap-brand" href="/arm-party"><span>Arm Party</span><small>HANDMADE JEWELRY</small></a><div>Vero Beach, Florida<br/><small>Handmade. Worn your way.</small></div><div><a href="/">Maison Lucia</a><br/><button onClick={share}>Share Arm Party ↗</button></div><small className="ap-copyright">© 2026 Arm Party</small></footer>
+      <footer className="ap-footer"><a className="ap-brand" href="/arm-party"><span>Arm Party</span><small>HANDMADE JEWELRY</small></a><div>Vero Beach, Florida<br/><small>Handmade. Worn your way.</small></div><div><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><br/><a href="/">Maison Lucia</a><br/><button onClick={share}>Share Arm Party ↗</button></div><small className="ap-copyright">© 2026 Arm Party</small></footer>
       <style jsx global>{`
         .ap{--ink:#173e3b;--teal:#1d5550;--gold:#c4a16e;--paper:#faf7f0;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",Arial,sans-serif;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow:hidden}
         .ap *{box-sizing:border-box}.ap a{text-decoration:none;color:inherit}.ap button{font:inherit;cursor:pointer}.ap button:focus-visible,.ap a:focus-visible{outline:2px solid #a8743b;outline-offset:5px}.ap h1,.ap h2,.ap h3{font-family:var(--serif);font-weight:500;line-height:.98;letter-spacing:-.035em;margin:0}.ap em{font-weight:400}.ap p{margin:0;color:#4c6560;line-height:1.75}.ap section{scroll-margin-top:20px}
@@ -118,7 +249,7 @@ export default function ArmParty() {
         .ap-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px;background:#133b38;color:#f4e9d6;padding:35px clamp(22px,6vw,90px);font-size:13px}.ap-footer small{color:#d0cfb7}.ap-footer button{border:0;padding:0;background:none;color:inherit;font-size:13px}.ap-footer button:hover,.ap-footer a:hover{text-decoration:underline}.ap-copyright{width:100%;border-top:1px solid #ffffff26;padding-top:15px;font-size:11px}
         @media(max-width:800px){.ap-header{flex-wrap:wrap;gap:10px;padding:15px 20px}.ap-header nav{order:3;width:100%;padding-top:9px;border-top:1px solid #e7ded0;gap:20px}.ap-brand>span{font-size:43px}.ap-hero{grid-template-columns:1fr;min-height:auto}.ap-hero-copy{padding:48px 24px 46px}.ap h1{font-size:clamp(65px,13vw,95px)}.ap-hero-visual{min-height:340px;aspect-ratio:1.12}.ap-hero-visual .ap-art{max-height:440px}.ap-section-top{display:block}.ap-section-top>p{margin-top:13px}.ap-grid{gap:14px}.ap-edit h3{font-size:28px}.ap-edit p{font-size:14px}.ap-story{gap:25px}.ap-story-art{min-height:280px}}
         @media(max-width:540px){.ap-announcement{font-size:9px;letter-spacing:.1em;gap:8px}.ap-header nav{gap:15px;font-size:11px}.ap-hero-copy p{font-size:17px}.ap-hero-visual:after{inset:14px}.ap-visual-caption{top:27px;left:27px;right:27px;font-size:8px}.ap-visual-bottom{bottom:26px;left:27px;right:27px}.ap-visual-bottom>span{font-size:26px}.ap-visual-bottom small{font-size:7px}.ap-marquee{gap:7px 15px;font-size:8px}.ap-marquee b{font-size:12px}.ap-grid{grid-template-columns:1fr;gap:30px}.ap-edit-image{aspect-ratio:1.18}.ap-edit-image .ap-art{max-height:100%}.ap-edit h3{font-size:36px}.ap-market{grid-template-columns:1fr;gap:25px}.ap-market-date{max-width:220px;width:100%}.ap-story{grid-template-columns:1fr}.ap-footer{align-items:flex-start;gap:22px}.ap-footer>.ap-brand{width:100%;align-items:flex-start}.ap-footer>.ap-brand small{margin-left:5px}}
-        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+        .ap-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 65%;z-index:-2}.ap-hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10292877 0,transparent 24%,transparent 70%,#102928bb 100%)}.ap-hero-visual:after{border-color:#fff6df88}.ap-visual-caption,.ap-visual-bottom{z-index:2;text-shadow:0 1px 5px #163e3b}.ap-edit-photo{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.ap-edit-image{aspect-ratio:3/3.65}.ap-card-label,.ap-card-note{z-index:1;color:white;text-shadow:0 1px 4px #0009;background:#183e38aa;padding:6px 9px}.ap-card-note{font-size:8px}.ap-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:27px auto 12px}.ap-filters button{border:1px solid #9bb4a6;background:transparent;color:#173e3b;padding:9px 16px;font-size:12px;border-radius:30px}.ap-filters button[aria-pressed="true"]{background:#173e3b;color:#fff8e9;border-color:#173e3b}.ap-gallery-count{font-size:12px;color:#4c6560}.ap-collection .ap-photo-grid{max-width:1240px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;text-align:left}.ap-product a{display:block;overflow:hidden;background:#d8e5df}.ap-product img{display:block;aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;transition:transform .25s ease}.ap-product a:hover img{transform:scale(1.035)}.ap-product .ap-kicker{margin-top:12px;font-size:9px;letter-spacing:.13em}.ap-product h3{font-size:28px;margin:5px 0 0}.ap-collection .ap-gallery-note{font-size:13px;margin:26px auto 18px}.ap-collection .ap-button{margin:0 auto}.ap-product a:focus-visible{outline-offset:3px}@media(max-width:800px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ap-hero-photo{object-position:50% 64%}}@media(max-width:540px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.ap-product h3{font-size:24px}.ap-filters button{padding:8px 11px;font-size:11px}.ap-hero-visual{aspect-ratio:1;min-height:350px}.ap-hero-photo{object-position:50% 67%}.ap-edit-image{aspect-ratio:3/3.2}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
       `}</style>
     </div>
   );
