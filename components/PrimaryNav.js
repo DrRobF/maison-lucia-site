@@ -10,6 +10,7 @@ const serviceLinks = [
 const navLinks = [
   { label: "Vero Beach", href: "/vero-beach" },
   { label: "Gallery", href: "/#gallery" },
+  { label: "Arm Party", href: "/arm-party" },
   { label: "About", href: "/#about" },
   { label: "Journal", href: "/#journal" },
   { label: "FAQ", href: "/#faq" },
