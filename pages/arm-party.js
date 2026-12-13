@@ -157,6 +157,54 @@ const pieces = [
 const categories = ["All", "Coastal Blues", "Pearls & Gold", "Statement Stacks", "Charms & Symbols"];
 const instagram = "https://www.instagram.com/armpartymiami/";
 
+const marketPhotos = [
+  {
+    "title": "The market table",
+    "alt": "Gold-tone tiered stand displaying colorful bracelets beside a festive plate",
+    "image": "/arm-party/photos/market-gold-stand-featured.webp"
+  },
+  {
+    "title": "A touch of gold",
+    "alt": "Gold-tone bangles and red, blue and purple bead bracelets on a white plate",
+    "image": "/arm-party/photos/market-white-plate-bangles.webp"
+  },
+  {
+    "title": "Statement necklaces",
+    "alt": "Colorful necklaces and pendants on a white display cloth beside red cardinal decor",
+    "image": "/arm-party/photos/market-necklaces-cardinal-close.webp"
+  },
+  {
+    "title": "Coastal color",
+    "alt": "Layered colorful necklaces and pendants hanging on a shell-textured display",
+    "image": "/arm-party/photos/market-shell-cone-necklaces.webp"
+  },
+  {
+    "title": "Holiday sparkle",
+    "alt": "Four colorful charm bracelets on a festive plaid place setting",
+    "image": "/arm-party/photos/market-holiday-plaid-bracelets.webp"
+  },
+  {
+    "title": "Little treasures",
+    "alt": "Purple, yellow and green bracelets on a tiered white serving stand",
+    "image": "/arm-party/photos/market-tiered-stand.webp"
+  },
+  {
+    "title": "Playful details",
+    "alt": "Turquoise, black and iridescent bead and wire bracelets on a white plate",
+    "image": "/arm-party/photos/market-white-plate-mixed.webp"
+  },
+  {
+    "title": "Mix and match",
+    "alt": "An assortment of bracelets on a gold-tone display stand in the sunshine",
+    "image": "/arm-party/photos/market-gold-stand-overview.webp"
+  },
+  {
+    "title": "At the table",
+    "alt": "Wide view of the necklace display and festive red cardinal decor at the market",
+    "image": "/arm-party/photos/market-necklaces-cardinal-wide.webp"
+  }
+];
+
 const looks = [
   { number: "01", name: "Barefoot & Beautiful", label: "THE COASTAL EDIT", description: "Salt air, sun-kissed skin and a little color. Effortless style for days that drift into evenings.", type: "coast" },
   { number: "02", name: "Everyday Muse", label: "THE EVERYDAY EDIT", description: "A touch of personality for your favorite jeans, a white shirt, or an afternoon out.", type: "day" },
@@ -198,7 +246,7 @@ export default function ArmParty() {
       {showMarket && <a className="ap-announcement" href="#market">VERO BEACH POP-UP <span>·</span> SUNDAY, DECEMBER 13 <span>↗</span></a>}
       <header className="ap-header">
         <a className="ap-brand" href="/arm-party" aria-label="Arm Party home"><span>Arm Party</span><small>HANDMADE JEWELRY</small></a>
-        <nav aria-label="Arm Party navigation"><a href="#edits">The Edits</a><a href="#collection">Collection</a><a href="#story">Our Story</a>{showMarket && <a href="#market">Pop-up</a>}</nav>
+        <nav aria-label="Arm Party navigation"><a href="#market-photos">Market Photos</a><a href="#edits">The Edits</a><a href="#collection">Collection</a><a href="#story">Our Story</a>{showMarket && <a href="#market">Pop-up</a>}</nav>
         <button className="ap-share" onClick={share} aria-label="Share Arm Party">Share <span aria-hidden="true">↗</span></button>
       </header>
       {shareStatus && <div className="ap-status" role="status">{shareStatus}</div>}
@@ -218,6 +266,11 @@ export default function ArmParty() {
           </div>
         </section>
         <div className="ap-marquee"><span>HANDMADE WITH LOVE</span><b>✧</b><span>EFFORTLESSLY YOU</span><b>✧</b><span>BEACH TO BLACK TIE</span><b>✧</b><span>MADE TO BE WORN</span></div>
+        <section className="ap-edits ap-market-gallery" id="market-photos" aria-labelledby="ap-market-heading">
+          <div className="ap-section-top"><div><div className="ap-kicker">VERO BEACH · DECEMBER 13, 2026</div><h2 id="ap-market-heading">{showMarket ? "Live from" : "Scenes from"} <em>the market.</em></h2></div><p>Handmade treasures in the Florida sunshine. Explore our festive display of bracelets, necklaces and colorful charms, photographed at our Vero Beach pop-up.</p></div>
+          <div className="ap-grid ap-market-photo-grid">{marketPhotos.map(photo=><figure key={photo.image} className="ap-market-figure"><a href={photo.image} target="_blank" rel="noopener noreferrer" aria-label={"Enlarge market photo: "+photo.title}><img src={photo.image} alt={photo.alt} width="675" height="900" loading="lazy"/></a><figcaption>{photo.title}</figcaption></figure>)}</div>
+          <div className="ap-market-gallery-footer"><p>See something you love? Message us to ask about availability and pricing.</p><a className="ap-button" href={instagram} target="_blank" rel="noopener noreferrer">Connect with Arm Party <span>↗</span></a></div>
+        </section>
         <section className="ap-edits" id="edits">
           <div className="ap-section-top"><div><div className="ap-kicker">THE ARM PARTY MOOD</div><h2>Dress for <em>the moment.</em></h2></div><p>One style doesn't fit every day. Explore three moods, from ocean breezes to evening elegance.</p></div>
           <div className="ap-grid">{looks.map(look => <article className="ap-edit" key={look.type}><div className={"ap-edit-image "+look.type}><div className="ap-card-label">{look.label}<span>{look.number}</span></div><img className="ap-edit-photo" src={"/arm-party/photos/"+editPhotos[look.type]+".webp"} alt={editAlts[look.type]} loading="lazy"/><div className="ap-card-note">ARM PARTY JEWELRY</div></div><h3>{look.name}</h3><p>{look.description}</p></article>)}</div>
@@ -249,7 +302,7 @@ export default function ArmParty() {
         .ap-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px;background:#133b38;color:#f4e9d6;padding:35px clamp(22px,6vw,90px);font-size:13px}.ap-footer small{color:#d0cfb7}.ap-footer button{border:0;padding:0;background:none;color:inherit;font-size:13px}.ap-footer button:hover,.ap-footer a:hover{text-decoration:underline}.ap-copyright{width:100%;border-top:1px solid #ffffff26;padding-top:15px;font-size:11px}
         @media(max-width:800px){.ap-header{flex-wrap:wrap;gap:10px;padding:15px 20px}.ap-header nav{order:3;width:100%;padding-top:9px;border-top:1px solid #e7ded0;gap:20px}.ap-brand>span{font-size:43px}.ap-hero{grid-template-columns:1fr;min-height:auto}.ap-hero-copy{padding:48px 24px 46px}.ap h1{font-size:clamp(65px,13vw,95px)}.ap-hero-visual{min-height:340px;aspect-ratio:1.12}.ap-hero-visual .ap-art{max-height:440px}.ap-section-top{display:block}.ap-section-top>p{margin-top:13px}.ap-grid{gap:14px}.ap-edit h3{font-size:28px}.ap-edit p{font-size:14px}.ap-story{gap:25px}.ap-story-art{min-height:280px}}
         @media(max-width:540px){.ap-announcement{font-size:9px;letter-spacing:.1em;gap:8px}.ap-header nav{gap:15px;font-size:11px}.ap-hero-copy p{font-size:17px}.ap-hero-visual:after{inset:14px}.ap-visual-caption{top:27px;left:27px;right:27px;font-size:8px}.ap-visual-bottom{bottom:26px;left:27px;right:27px}.ap-visual-bottom>span{font-size:26px}.ap-visual-bottom small{font-size:7px}.ap-marquee{gap:7px 15px;font-size:8px}.ap-marquee b{font-size:12px}.ap-grid{grid-template-columns:1fr;gap:30px}.ap-edit-image{aspect-ratio:1.18}.ap-edit-image .ap-art{max-height:100%}.ap-edit h3{font-size:36px}.ap-market{grid-template-columns:1fr;gap:25px}.ap-market-date{max-width:220px;width:100%}.ap-story{grid-template-columns:1fr}.ap-footer{align-items:flex-start;gap:22px}.ap-footer>.ap-brand{width:100%;align-items:flex-start}.ap-footer>.ap-brand small{margin-left:5px}}
-        .ap-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 65%;z-index:-2}.ap-hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10292877 0,transparent 24%,transparent 70%,#102928bb 100%)}.ap-hero-visual:after{border-color:#fff6df88}.ap-visual-caption,.ap-visual-bottom{z-index:2;text-shadow:0 1px 5px #163e3b}.ap-edit-photo{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.ap-edit-image{aspect-ratio:3/3.65}.ap-card-label,.ap-card-note{z-index:1;color:white;text-shadow:0 1px 4px #0009;background:#183e38aa;padding:6px 9px}.ap-card-note{font-size:8px}.ap-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:27px auto 12px}.ap-filters button{border:1px solid #9bb4a6;background:transparent;color:#173e3b;padding:9px 16px;font-size:12px;border-radius:30px}.ap-filters button[aria-pressed="true"]{background:#173e3b;color:#fff8e9;border-color:#173e3b}.ap-gallery-count{font-size:12px;color:#4c6560}.ap-collection .ap-photo-grid{max-width:1240px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;text-align:left}.ap-product a{display:block;overflow:hidden;background:#d8e5df}.ap-product img{display:block;aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;transition:transform .25s ease}.ap-product a:hover img{transform:scale(1.035)}.ap-product .ap-kicker{margin-top:12px;font-size:9px;letter-spacing:.13em}.ap-product h3{font-size:28px;margin:5px 0 0}.ap-collection .ap-gallery-note{font-size:13px;margin:26px auto 18px}.ap-collection .ap-button{margin:0 auto}.ap-product a:focus-visible{outline-offset:3px}@media(max-width:800px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ap-hero-photo{object-position:50% 64%}}@media(max-width:540px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.ap-product h3{font-size:24px}.ap-filters button{padding:8px 11px;font-size:11px}.ap-hero-visual{aspect-ratio:1;min-height:350px}.ap-hero-photo{object-position:50% 67%}.ap-edit-image{aspect-ratio:3/3.2}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+        .ap-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 65%;z-index:-2}.ap-hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10292877 0,transparent 24%,transparent 70%,#102928bb 100%)}.ap-hero-visual:after{border-color:#fff6df88}.ap-visual-caption,.ap-visual-bottom{z-index:2;text-shadow:0 1px 5px #163e3b}.ap-edit-photo{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.ap-edit-image{aspect-ratio:3/3.65}.ap-card-label,.ap-card-note{z-index:1;color:white;text-shadow:0 1px 4px #0009;background:#183e38aa;padding:6px 9px}.ap-card-note{font-size:8px}.ap-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:27px auto 12px}.ap-filters button{border:1px solid #9bb4a6;background:transparent;color:#173e3b;padding:9px 16px;font-size:12px;border-radius:30px}.ap-filters button[aria-pressed="true"]{background:#173e3b;color:#fff8e9;border-color:#173e3b}.ap-gallery-count{font-size:12px;color:#4c6560}.ap-collection .ap-photo-grid{max-width:1240px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;text-align:left}.ap-product a{display:block;overflow:hidden;background:#d8e5df}.ap-product img{display:block;aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;transition:transform .25s ease}.ap-product a:hover img{transform:scale(1.035)}.ap-product .ap-kicker{margin-top:12px;font-size:9px;letter-spacing:.13em}.ap-product h3{font-size:28px;margin:5px 0 0}.ap-collection .ap-gallery-note{font-size:13px;margin:26px auto 18px}.ap-collection .ap-button{margin:0 auto}.ap-product a:focus-visible{outline-offset:3px}@media(max-width:800px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ap-hero-photo{object-position:50% 64%}}@media(max-width:540px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.ap-product h3{font-size:24px}.ap-filters button{padding:8px 11px;font-size:11px}.ap-hero-visual{aspect-ratio:1;min-height:350px}.ap-hero-photo{object-position:50% 67%}.ap-edit-image{aspect-ratio:3/3.2}}.ap-market-gallery{max-width:none;background:#f2eadc;border-bottom:1px solid #dfd4c1}.ap-market-gallery .ap-section-top,.ap-market-gallery .ap-market-photo-grid,.ap-market-gallery-footer{max-width:1320px;margin-left:auto;margin-right:auto}.ap-market-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ap-market-figure{margin:0;min-width:0}.ap-market-figure a{display:block;background:#e5ddd0;overflow:hidden}.ap-market-figure img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}.ap-market-figure figcaption{font-family:var(--serif);font-size:25px;line-height:1.15;margin-top:9px}.ap-market-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px}.ap-market-gallery-footer p{font-size:14px}@media(max-width:650px){.ap-market-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.ap-market-figure figcaption{font-size:22px}.ap-market-gallery-footer{flex-direction:column;align-items:flex-start}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
       `}</style>
     </div>
   );
