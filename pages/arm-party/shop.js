@@ -1,17 +1,92 @@
 import Head from 'next/head';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import s from '../../styles/ArmPartyStore.module.css';
+
 const categories=['All','Bracelets','Necklaces','Earrings','Other'];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 const image=(p,i=0)=>'/api/arm-party/photo?id='+p.id+'&index='+i+'&v='+p.version;
+
+// Display-only exposure correction for genuinely dim photos. Original files stay intact.
+function JewelryPhoto({product,index=0,style,loading='lazy'}){
+ const [brightness,setBrightness]=useState(1);
+ const src=image(product,index);
+ useEffect(()=>setBrightness(1),[src]);
+ function correctExposure(e){
+  const img=e.currentTarget;
+  try{
+   const c=document.createElement('canvas');c.width=48;c.height=48;
+   const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+   ctx.drawImage(img,0,0,48,48);
+   const pixels=ctx.getImageData(0,0,48,48).data,values=[];
+   let total=0;
+   for(let i=0;i<pixels.length;i+=4){const y=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];values.push(y);total+=y;}
+   values.sort((a,b)=>a-b);
+   const mean=total/values.length,high=values[Math.floor(values.length*.9)];
+   setBrightness(mean<115&&high<195?Math.min(1.18,Math.max(1,115/Math.max(mean,1)),225/Math.max(high,1)):1);
+  }catch{setBrightness(1);}
+ }
+ return <img key={src} src={src} alt={product.name+(index?' photo '+(index+1):'')} loading={loading} onLoad={correctExposure} style={{...style,filter:brightness>1?'brightness('+brightness+')':undefined}}/>;
+}
+
 export default function Shop(){
- const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0);
+ const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
+ const dialog=useRef(null),previousFocus=useRef(null),closeButton=useRef(null);
  useEffect(()=>{fetch('/api/arm-party/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(d=>setItems(d.products)).catch(()=>setError('The collection is temporarily unavailable.')).finally(()=>setLoading(false));},[]);
- const selectedItem=items.find(p=>p.id===selected);const visible=items.filter(p=>category==='All'||p.category===category);
+ const selectedItem=items.find(p=>p.id===selected),visible=items.filter(p=>category==='All'||p.category===category);
  const lines=items.filter(p=>cart[p.id]).map(p=>({...p,count:Math.min(cart[p.id],p.quantity)})).filter(p=>p.count>0);
- function add(p){setCart(old=>({...old,[p.id]:Math.min((old[p.id]||0)+1,p.quantity)}));}
- return <div className={s.shell}><Head><title>Shop Arm Party | Handmade Jewelry</title></Head><header className={s.header}><a className={s.brand} href="/arm-party">Arm Party</a><nav className={s.links}><a href="/arm-party">Home & gallery</a><a href="#bag">Bag ({lines.reduce((n,p)=>n+p.count,0)})</a></nav></header><main className={s.main}><div className={s.kicker}>Handmade jewelry · Vero Beach</div><h1>Shop the collection.</h1><p>Every piece is an original, one-of-a-kind creation. Necklaces $35 · Bracelets $20 · Free shipping on purchases over $50.</p><div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/armpartymiami/" target="_blank" rel="noreferrer">message Arm Party</a>.</div><div className={s.filters}>{categories.map(c=><button key={c} className={category===c?s.button:s.secondary} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
- {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/arm-party#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>{p.photo_count>0&&<button className={s.secondary} style={{padding:0,border:0,width:'100%'}} onClick={()=>{setSelected(p.id);setPhoto(0)}} aria-label={'View '+p.name}><img src={image(p)} alt={p.name} loading="lazy"/></button>}<h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p><div className={s.actions}><button className={s.secondary} onClick={()=>{setSelected(p.id);setPhoto(0)}}>Details</button><button className={s.button} disabled={!p.quantity||(cart[p.id]||0)>=p.quantity} onClick={()=>add(p)}>Add to bag</button></div></article>)}</div>}
- {selectedItem&&<section className={s.notice} aria-label="Product details"><div className={s.actions}><button className={s.secondary} onClick={()=>setSelected(null)}>Close details</button></div><h2>{selectedItem.name}</h2>{selectedItem.photo_count>0&&<><img style={{width:'min(100%,400px)',display:'block'}} src={image(selectedItem,photo)} alt={selectedItem.name+' photo '+(photo+1)}/><div className={s.actions}>{Array.from({length:selectedItem.photo_count},(_,i)=><button key={i} className={photo===i?s.button:s.secondary} onClick={()=>setPhoto(i)}>Photo {i+1}</button>)}</div></>}<p>{selectedItem.description}</p><p>{money(selectedItem.price_cents)}</p><button className={s.button} disabled={!selectedItem.quantity||(cart[selectedItem.id]||0)>=selectedItem.quantity} onClick={()=>add(selectedItem)}>Add to bag</button></section>}
- <section id="bag" className={s.cart}><h2>Your bag</h2>{lines.length?lines.map(p=><div className={s.cartRow} key={p.id}><span>{p.name} × {p.count} — {money(p.price_cents*p.count)}</span><button className={s.secondary} onClick={()=>setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}))}>Remove one</button></div>):<p>Your bag is empty.</p>}<p><strong>Subtotal: {money(lines.reduce((n,p)=>n+p.count*p.price_cents,0))}</strong></p><button className={s.button} disabled>Checkout coming soon</button><p className={s.small}>Items in your bag are not reserved. Free shipping on purchases over $50. Shipping for other orders and applicable tax will be confirmed before payment. No payment will be collected.</p></section></main></div>;
+ const count=lines.reduce((n,p)=>n+p.count,0),subtotal=lines.reduce((n,p)=>n+p.count*p.price_cents,0);
+ useEffect(()=>{
+  const el=dialog.current;if(!el)return;
+  if(panel){if(!el.open)el.showModal();el.scrollTop=0;closeButton.current?.focus();}
+  else if(el.open){el.close();}
+ },[panel]);
+ function openPanel(next){if(!panel)previousFocus.current=document.activeElement;setPanel(next);}
+ function closePanel(){setPanel(null);}
+ function onDialogClose(){setPanel(null);previousFocus.current?.focus();}
+ function showDetails(p){setSelected(p.id);setPhoto(0);openPanel('details');}
+ function add(p){if(!p.quantity)return;setCart(old=>({...old,[p.id]:Math.min((old[p.id]||0)+1,p.quantity)}));openPanel('bag');}
+ function remove(p){setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}));}
+ const inBag=p=>(cart[p.id]||0)>=p.quantity;
+ return <div className={s.shell}>
+ <Head><title>Shop Arm Party | Handmade Jewelry</title></Head>
+ <header className={s.header}><a className={s.brand} href="/arm-party">Arm Party</a><nav className={s.links}><a href="/arm-party">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
+ <main className={s.main}>
+ <div className={s.kicker}>Handmade jewelry · Vero Beach</div><h1>Shop the collection.</h1>
+ <p>Every piece is an original, one-of-a-kind creation. Necklaces $35 · Bracelets $20 · Free shipping on purchases over $50.</p>
+ <div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/armpartymiami/" target="_blank" rel="noreferrer">message Arm Party</a>.</div>
+ <div className={s.filters}>{categories.map(c=><button key={c} className={category===c?s.button:s.secondary} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
+ {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/arm-party#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
+ {p.photo_count>0&&<button className={s.secondary} style={{padding:0,border:0,width:'100%'}} onClick={()=>showDetails(p)} aria-label={'View '+p.name}><JewelryPhoto product={p}/></button>}
+ <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
+ <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
+ </article>)}</div>}
+ <button type="button" className={s.button} style={{position:'fixed',bottom:'max(16px, env(safe-area-inset-bottom))',right:16,zIndex:20,boxShadow:'0 3px 18px #173e3b33'}} onClick={()=>openPanel('bag')}>View bag ({count})</button>
+ <dialog ref={dialog} className="ap-shop-dialog" aria-labelledby="ap-dialog-title" onClose={onDialogClose} onCancel={e=>{e.preventDefault();closePanel();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
+ <div className="ap-dialog-body">
+ <button ref={closeButton} type="button" className={s.secondary} style={{float:'right',marginLeft:12}} onClick={closePanel} aria-label="Close">Close ×</button>
+ {panel==='details'&&selectedItem&&<>
+ <h2 id="ap-dialog-title">{selectedItem.name}</h2>
+ {selectedItem.photo_count>0&&<><JewelryPhoto key={selectedItem.id+':'+photo} product={selectedItem} index={photo} loading="eager" style={{width:'100%',maxHeight:'48vh',objectFit:'contain',display:'block',background:'#f3eee6'}}/>
+ {selectedItem.photo_count>1&&<div className={s.actions}>{Array.from({length:selectedItem.photo_count},(_,i)=><button key={i} className={photo===i?s.button:s.secondary} aria-pressed={photo===i} onClick={()=>setPhoto(i)}>Photo {i+1}</button>)}</div>}</>}
+ <p>{selectedItem.description}</p><p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'}</p>
+ <button className={s.button} disabled={!selectedItem.quantity} onClick={()=>inBag(selectedItem)?openPanel('bag'):add(selectedItem)}>{selectedItem.quantity&&inBag(selectedItem)?'View bag':'Add to bag'}</button>
+ </>}
+ {panel==='bag'&&<>
+ <h2 id="ap-dialog-title">Your bag ({count})</h2>
+ {lines.length?lines.map(p=><div className={s.cartRow} key={p.id}>
+ {p.photo_count>0&&<JewelryPhoto product={p} style={{width:60,height:75,objectFit:'cover',flexShrink:0}}/>}
+ <span style={{flex:1}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</span><button className={s.secondary} onClick={()=>remove(p)}>Remove</button>
+ </div>):<p>Your bag is empty.</p>}
+ <p><strong>Subtotal: {money(subtotal)}</strong></p>
+ <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&<a className={s.button} href="https://www.instagram.com/armpartymiami/" target="_blank" rel="noreferrer">Message to purchase</a>}</div>
+ <p className={s.small}>Online checkout is not open yet. Items in your bag are not reserved. Free shipping on purchases over $50. Shipping for other orders and applicable tax will be confirmed before payment. No payment will be collected here.</p>
+ </>}
+ </div></dialog>
+ <style jsx>{`
+ .ap-shop-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:1px solid #dfd4c5;background:#faf7f0;color:#173e3b;overflow:auto;overscroll-behavior:contain}
+ .ap-shop-dialog::backdrop{background:rgba(16,39,36,.64)}
+ .ap-dialog-body{padding:20px;min-width:0}
+ .ap-dialog-body h2{margin:0 0 20px;font-size:28px;line-height:1.15}
+ `}</style>
+ </main></div>;
 }
