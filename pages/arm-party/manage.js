@@ -24,7 +24,7 @@ export default function Manage(){
    const seen=new Set();
    for(const row of rows){
     const key=JSON.stringify([row.category,row.name]);
-    if(typeof row.name!=='string'||!categories.includes(row.category)||seen.has(key)||!Array.isArray(row.photos)||row.photos.length<1||row.photos.length>3||row.photos.some(p=>typeof p!=='string'||p.length>700000||!/^data:image\\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(p)))throw Error('Invalid or duplicate product in the import file.');
+    if(typeof row.name!=='string'||!categories.includes(row.category)||seen.has(key)||!Array.isArray(row.photos)||row.photos.length<1||row.photos.length>3||row.photos.some(p=>typeof p!=='string'||p.length>700000||!p.startsWith('data:image/jpeg;base64,')))throw Error('Invalid or duplicate product in the import file.');
     seen.add(key);
    }
    const current=await api('owner');
