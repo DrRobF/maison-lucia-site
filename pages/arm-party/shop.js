@@ -6,11 +6,11 @@ const categories=['All','Bracelets','Necklaces','Earrings','Other'];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 const image=(p,i=0)=>'/api/arm-party/photo?id='+p.id+'&index='+i+'&v='+p.version;
 
-// Display-only exposure correction for genuinely dim photos. Original files stay intact.
+// Non-destructive storefront photo enhancement; stored originals are unchanged.
 function JewelryPhoto({product,index=0,style,loading='lazy'}){
- const [brightness,setBrightness]=useState(1);
+ const [brightness,setBrightness]=useState(1.14);
  const src=image(product,index);
- useEffect(()=>setBrightness(1),[src]);
+ useEffect(()=>setBrightness(1.14),[src]);
  function correctExposure(e){
   const img=e.currentTarget;
   try{
@@ -21,11 +21,13 @@ function JewelryPhoto({product,index=0,style,loading='lazy'}){
    let total=0;
    for(let i=0;i<pixels.length;i+=4){const y=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];values.push(y);total+=y;}
    values.sort((a,b)=>a-b);
-   const mean=total/values.length,high=values[Math.floor(values.length*.9)];
-   setBrightness(mean<115&&high<195?Math.min(1.18,Math.max(1,115/Math.max(mean,1)),225/Math.max(high,1)):1);
-  }catch{setBrightness(1);}
+   const mean=total/values.length,high=values[Math.floor(values.length*.95)];
+   // Brighten every photo; give darker frames a little more lift, while protecting bright highlights.
+   const desired=mean<115?Math.min(1.25,1.14+(115-mean)/350):1.14;
+   setBrightness(Math.max(1.07,Math.min(desired,245/Math.max(high,1))));
+  }catch{setBrightness(1.14);}
  }
- return <img key={src} src={src} alt={product.name+(index?' photo '+(index+1):'')} loading={loading} onLoad={correctExposure} style={{...style,filter:brightness>1?'brightness('+brightness+')':undefined}}/>;
+ return <img key={src} src={src} alt={product.name+(index?' photo '+(index+1):'')} loading={loading} onLoad={correctExposure} style={{...style,filter:'brightness('+brightness+') saturate(1.12) contrast(0.98)'}}/>;
 }
 
 export default function Shop(){
