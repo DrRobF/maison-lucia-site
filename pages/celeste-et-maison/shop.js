@@ -4,7 +4,7 @@ import s from '../../styles/ArmPartyStore.module.css';
 
 const categories=['All','Bracelets','Necklaces','Earrings','Other'];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
-const image=(p,i=0)=>'/api/arm-party/photo?id='+p.id+'&index='+i+'&v='+p.version;
+const image=(p,i=0)=>'/api/celeste-et-maison/photo?id='+p.id+'&index='+i+'&v='+p.version;
 
 // Non-destructive storefront photo enhancement; stored originals are unchanged.
 function JewelryPhoto({product,index=0,style,loading='lazy'}){
@@ -33,7 +33,7 @@ function JewelryPhoto({product,index=0,style,loading='lazy'}){
 export default function Shop(){
  const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
  const dialog=useRef(null),previousFocus=useRef(null),closeButton=useRef(null);
- useEffect(()=>{fetch('/api/arm-party/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(d=>setItems(d.products)).catch(()=>setError('The collection is temporarily unavailable.')).finally(()=>setLoading(false));},[]);
+ useEffect(()=>{fetch('/api/celeste-et-maison/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(d=>setItems(d.products)).catch(()=>setError('The collection is temporarily unavailable.')).finally(()=>setLoading(false));},[]);
  const selectedItem=items.find(p=>p.id===selected),visible=items.filter(p=>category==='All'||p.category===category);
  const lines=items.filter(p=>cart[p.id]).map(p=>({...p,count:Math.min(cart[p.id],p.quantity)})).filter(p=>p.count>0);
  const count=lines.reduce((n,p)=>n+p.count,0),subtotal=lines.reduce((n,p)=>n+p.count*p.price_cents,0);
@@ -50,14 +50,14 @@ export default function Shop(){
  function remove(p){setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}));}
  const inBag=p=>(cart[p.id]||0)>=p.quantity;
  return <div className={s.shell}>
- <Head><title>Shop Arm Party | Handmade Jewelry</title></Head>
- <header className={s.header}><a className={s.brand} href="/arm-party">Arm Party</a><nav className={s.links}><a href="/arm-party">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
+ <Head><title>Shop Celeste et Maison | Handmade Jewelry</title><meta name="description" content="Shop original, handmade Celeste et Maison jewelry in Vero Beach, Florida."/><link rel="canonical" href="https://www.maisonluciallc.com/celeste-et-maison/shop"/></Head>
+ <header className={s.header}><a className={s.brand} href="/celeste-et-maison">Celeste et Maison</a><nav className={s.links}><a href="/celeste-et-maison">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
  <main className={s.main}>
  <div className={s.kicker}>Handmade jewelry · Vero Beach</div><h1>Shop the collection.</h1>
  <p>Every piece is an original, one-of-a-kind creation. Necklaces $35 · Bracelets $20 · Free shipping on purchases over $50.</p>
- <div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/armpartymiami/" target="_blank" rel="noreferrer">message Arm Party</a>.</div>
+ <div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">message Celeste et Maison</a>.</div>
  <div className={s.filters}>{categories.map(c=><button key={c} className={category===c?s.button:s.secondary} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
- {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/arm-party#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
+ {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/celeste-et-maison#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
  {p.photo_count>0&&<button className={s.secondary} style={{padding:0,border:0,width:'100%'}} onClick={()=>showDetails(p)} aria-label={'View '+p.name}><JewelryPhoto product={p}/></button>}
  <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
  <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
@@ -80,7 +80,7 @@ export default function Shop(){
  <span style={{flex:1}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</span><button className={s.secondary} onClick={()=>remove(p)}>Remove</button>
  </div>):<p>Your bag is empty.</p>}
  <p><strong>Subtotal: {money(subtotal)}</strong></p>
- <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&<a className={s.button} href="https://www.instagram.com/armpartymiami/" target="_blank" rel="noreferrer">Message to purchase</a>}</div>
+ <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&<a className={s.button} href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">Message to purchase</a>}</div>
  <p className={s.small}>Online checkout is not open yet. Items in your bag are not reserved. Free shipping on purchases over $50. Shipping for other orders and applicable tax will be confirmed before payment. No payment will be collected here.</p>
  </>}
  </div></dialog>

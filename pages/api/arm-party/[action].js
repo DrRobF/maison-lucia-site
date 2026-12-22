@@ -72,6 +72,6 @@ export default async function handler(req,res){
    });return res.json(result);
   }
   fail('Not found.',404);
- }catch(e){const status=e.status|| (e.code==='42P01'?503:500);if(status>=500)console.error('Arm Party store:',e.code||e.name);return res.status(status).json({error:e.status?e.message:status===503?'Initialize the store from the owner page.':'The store is temporarily unavailable. Please try again.'});}
+ }catch(e){const status=e.status|| (e.code==='42P01'?503:500);if(status>=500)console.error('Celeste et Maison store:',e.code||e.name);return res.status(status).json({error:e.status?e.message:status===503?'Initialize the store from the owner page.':'The store is temporarily unavailable. Please try again.'});}
 }
 export const config={api:{bodyParser:{sizeLimit:'3mb'}}};

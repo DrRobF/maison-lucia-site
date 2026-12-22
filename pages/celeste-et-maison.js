@@ -7,201 +7,201 @@ const pieces = [
     "name": "Ocean Stack",
     "category": "Coastal Blues",
     "alt": "Colorful layered bracelets beside turquoise water",
-    "image": "/arm-party/photos/ocean-stack.webp"
+    "image": "/celeste-et-maison/photos/ocean-stack.webp"
   },
   {
     "name": "Cobalt Eye",
     "category": "Coastal Blues",
     "alt": "Cobalt blue marbled beads with a blue eye charm",
-    "image": "/arm-party/photos/cobalt-eye.webp"
+    "image": "/celeste-et-maison/photos/cobalt-eye.webp"
   },
   {
     "name": "Color & Pearl",
     "category": "Pearls & Gold",
     "alt": "White pearl-like beads with colorful accents and charms",
-    "image": "/arm-party/photos/colorful-pearls.webp"
+    "image": "/celeste-et-maison/photos/colorful-pearls.webp"
   },
   {
     "name": "Blue Lagoon",
     "category": "Coastal Blues",
     "alt": "Layered blue and turquoise bracelets with gold-tone accents",
-    "image": "/arm-party/photos/blue-lagoon.webp"
+    "image": "/celeste-et-maison/photos/blue-lagoon.webp"
   },
   {
     "name": "Turquoise Charm",
     "category": "Charms & Symbols",
     "alt": "Turquoise-colored beads with an ornate gold-tone hand charm",
-    "image": "/arm-party/photos/turquoise-hamsa.webp"
+    "image": "/celeste-et-maison/photos/turquoise-hamsa.webp"
   },
   {
     "name": "Dragonfly Coast",
     "category": "Coastal Blues",
     "alt": "White and turquoise-colored bead strands with dragonfly charms",
-    "image": "/arm-party/photos/dragonfly-coast.webp"
+    "image": "/celeste-et-maison/photos/dragonfly-coast.webp"
   },
   {
     "name": "Sea Glass Colors",
     "category": "Coastal Blues",
     "alt": "Teal and clear bead bracelets on a blue botanical backdrop",
-    "image": "/arm-party/photos/sea-glass.webp"
+    "image": "/celeste-et-maison/photos/sea-glass.webp"
   },
   {
     "name": "Seaside Muse",
     "category": "Coastal Blues",
     "alt": "Bracelet stack beside a seashell and blue water",
-    "image": "/arm-party/photos/seaside-muse.webp"
+    "image": "/celeste-et-maison/photos/seaside-muse.webp"
   },
   {
     "name": "Pastel Party",
     "category": "Statement Stacks",
     "alt": "Pastel beads and a gold-tone hand charm",
-    "image": "/arm-party/photos/pastel-charm.webp"
+    "image": "/celeste-et-maison/photos/pastel-charm.webp"
   },
   {
     "name": "Metallic Muse",
     "category": "Pearls & Gold",
     "alt": "Purple, white and metallic-tone layered bracelets",
-    "image": "/arm-party/photos/metallic-muse.webp"
+    "image": "/celeste-et-maison/photos/metallic-muse.webp"
   },
   {
     "name": "Sunflower Glow",
     "category": "Statement Stacks",
     "alt": "Purple bead bracelet displayed on a yellow sunflower",
-    "image": "/arm-party/photos/sunflower-purple.webp"
+    "image": "/celeste-et-maison/photos/sunflower-purple.webp"
   },
   {
     "name": "Crimson & Gold",
     "category": "Pearls & Gold",
     "alt": "Red beads, pearl-like beads and a gold-tone bangle",
-    "image": "/arm-party/photos/red-gold.webp"
+    "image": "/celeste-et-maison/photos/red-gold.webp"
   },
   {
     "name": "Afternoon Stack",
     "category": "Statement Stacks",
     "alt": "Layered bracelets in metallic, blue and cream tones",
-    "image": "/arm-party/photos/afternoon-stack.webp"
+    "image": "/celeste-et-maison/photos/afternoon-stack.webp"
   },
   {
     "name": "Garden of Charms",
     "category": "Charms & Symbols",
     "alt": "Colorful charm bracelets displayed on a pink plate",
-    "image": "/arm-party/photos/pink-plate.webp"
+    "image": "/celeste-et-maison/photos/pink-plate.webp"
   },
   {
     "name": "Ocean Eye",
     "category": "Coastal Blues",
     "alt": "White, clear and blue bracelets with an eye charm",
-    "image": "/arm-party/photos/ocean-eye.webp"
+    "image": "/celeste-et-maison/photos/ocean-eye.webp"
   },
   {
     "name": "Midnight & Gold",
     "category": "Statement Stacks",
     "alt": "Black beads and gold-tone hand charm and bangle",
-    "image": "/arm-party/photos/midnight-gold.webp"
+    "image": "/celeste-et-maison/photos/midnight-gold.webp"
   },
   {
     "name": "Gilded Eye",
     "category": "Charms & Symbols",
     "alt": "Clear bead bracelet with blue eye charm on an ornate plate",
-    "image": "/arm-party/photos/gilded-eye.webp"
+    "image": "/celeste-et-maison/photos/gilded-eye.webp"
   },
   {
     "name": "Sunflower Pearl",
     "category": "Pearls & Gold",
     "alt": "White bead bracelet with blue accent beside a sunflower",
-    "image": "/arm-party/photos/sunflower-pearl.webp"
+    "image": "/celeste-et-maison/photos/sunflower-pearl.webp"
   },
   {
     "name": "Owl & Moon",
     "category": "Charms & Symbols",
     "alt": "Gold-tone owl and moon-like charms with teal and white beads",
-    "image": "/arm-party/photos/owl-moon.webp"
+    "image": "/celeste-et-maison/photos/owl-moon.webp"
   },
   {
     "name": "Pink Sunshine",
     "category": "Statement Stacks",
     "alt": "Pink and yellow beads with a bold pink accent",
-    "image": "/arm-party/photos/pink-sunshine.webp"
+    "image": "/celeste-et-maison/photos/pink-sunshine.webp"
   },
   {
     "name": "Carnival Colors",
     "category": "Statement Stacks",
     "alt": "Red, yellow and blue beads with a gold-tone hand charm",
-    "image": "/arm-party/photos/carnival.webp"
+    "image": "/celeste-et-maison/photos/carnival.webp"
   },
   {
     "name": "Elephant & Owl",
     "category": "Charms & Symbols",
     "alt": "Gold-tone elephant and owl charms with warm and white beads",
-    "image": "/arm-party/photos/elephant-owl.webp"
+    "image": "/celeste-et-maison/photos/elephant-owl.webp"
   },
   {
     "name": "Pink Owl",
     "category": "Statement Stacks",
     "alt": "Bright pink and white bracelets with a gold-tone owl charm",
-    "image": "/arm-party/photos/pink-owl.webp"
+    "image": "/celeste-et-maison/photos/pink-owl.webp"
   },
   {
     "name": "Turquoise Pendant",
     "category": "Charms & Symbols",
     "alt": "Ornate gold-tone pendant with turquoise-colored center",
-    "image": "/arm-party/photos/turquoise-pendant.webp"
+    "image": "/celeste-et-maison/photos/turquoise-pendant.webp"
   },
   {
     "name": "Heart Pendant",
     "category": "Charms & Symbols",
     "alt": "Faceted pink and blue heart pendant",
-    "image": "/arm-party/photos/heart-pendant.webp"
+    "image": "/celeste-et-maison/photos/heart-pendant.webp"
   }
 ];
 const categories = ["All", "Coastal Blues", "Pearls & Gold", "Statement Stacks", "Charms & Symbols"];
-const instagram = "https://www.instagram.com/armpartymiami/";
+const instagram = "https://www.instagram.com/celesteetmaison/";
 
 const marketPhotos = [
   {
     "title": "The market table",
     "alt": "Gold-tone tiered stand displaying colorful bracelets beside a festive plate",
-    "image": "/arm-party/photos/market-gold-stand-featured.webp"
+    "image": "/celeste-et-maison/photos/market-gold-stand-featured.webp"
   },
   {
     "title": "A touch of gold",
     "alt": "Gold-tone bangles and red, blue and purple bead bracelets on a white plate",
-    "image": "/arm-party/photos/market-white-plate-bangles.webp"
+    "image": "/celeste-et-maison/photos/market-white-plate-bangles.webp"
   },
   {
     "title": "Statement necklaces",
     "alt": "Colorful necklaces and pendants on a white display cloth beside red cardinal decor",
-    "image": "/arm-party/photos/market-necklaces-cardinal-close.webp"
+    "image": "/celeste-et-maison/photos/market-necklaces-cardinal-close.webp"
   },
   {
     "title": "Coastal color",
     "alt": "Layered colorful necklaces and pendants hanging on a shell-textured display",
-    "image": "/arm-party/photos/market-shell-cone-necklaces.webp"
+    "image": "/celeste-et-maison/photos/market-shell-cone-necklaces.webp"
   },
   {
     "title": "Holiday sparkle",
     "alt": "Four colorful charm bracelets on a festive plaid place setting",
-    "image": "/arm-party/photos/market-holiday-plaid-bracelets.webp"
+    "image": "/celeste-et-maison/photos/market-holiday-plaid-bracelets.webp"
   },
   {
     "title": "Little treasures",
     "alt": "Purple, yellow and green bracelets on a tiered white serving stand",
-    "image": "/arm-party/photos/market-tiered-stand.webp"
+    "image": "/celeste-et-maison/photos/market-tiered-stand.webp"
   },
   {
     "title": "Playful details",
     "alt": "Turquoise, black and iridescent bead and wire bracelets on a white plate",
-    "image": "/arm-party/photos/market-white-plate-mixed.webp"
+    "image": "/celeste-et-maison/photos/market-white-plate-mixed.webp"
   },
   {
     "title": "Mix and match",
     "alt": "An assortment of bracelets on a gold-tone display stand in the sunshine",
-    "image": "/arm-party/photos/market-gold-stand-overview.webp"
+    "image": "/celeste-et-maison/photos/market-gold-stand-overview.webp"
   },
   {
     "title": "At the table",
     "alt": "Wide view of the necklace display and festive red cardinal decor at the market",
-    "image": "/arm-party/photos/market-necklaces-cardinal-wide.webp"
+    "image": "/celeste-et-maison/photos/market-necklaces-cardinal-wide.webp"
   }
 ];
 
@@ -211,7 +211,7 @@ const looks = [
   { number: "03", name: "After Hours", label: "THE EVENING EDIT", description: "A little drama, a little glamour. For candlelit dinners, dressed-up nights and everything worth celebrating.", type: "night" },
 ];
 
-export default function ArmParty() {
+export default function CelesteEtMaison() {
   const [showMarket, setShowMarket] = useState(true);
   const [shareStatus, setShareStatus] = useState("");
   const [category, setCategory] = useState("All");
@@ -222,9 +222,9 @@ export default function ArmParty() {
     setShowMarket(Date.now() < Date.parse("2026-12-14T00:00:00-05:00"));
   }, []);
   async function share() {
-    const url = "https://maisonluciallc.com/arm-party";
+    const url = "https://www.maisonluciallc.com/celeste-et-maison";
     try {
-      if (navigator.share) { await navigator.share({ title: "Arm Party | Handmade Jewelry", url }); return; }
+      if (navigator.share) { await navigator.share({ title: "Celeste et Maison | Handmade Jewelry", url }); return; }
       if (navigator.clipboard) { await navigator.clipboard.writeText(url); setShareStatus("Link copied!"); return; }
       setShareStatus(url);
     } catch (error) { if (error.name !== "AbortError") setShareStatus(url); }
@@ -232,22 +232,22 @@ export default function ArmParty() {
   return (
     <div className="ap">
       <Head>
-        <title>Arm Party | Handmade Jewelry in Vero Beach</title>
-        <meta name="description" content="Discover Arm Party, handmade jewelry with coastal soul and a touch of glamour. From beach days to beautiful nights in Vero Beach, Florida."/>
-        <meta property="og:title" content="Arm Party | Handmade Jewelry"/>
+        <title>Celeste et Maison | Handmade Jewelry in Vero Beach</title>
+        <meta name="description" content="Discover Celeste et Maison, handmade jewelry with coastal soul and a touch of glamour. From beach days to beautiful nights in Vero Beach, Florida."/>
+        <meta property="og:title" content="Celeste et Maison | Handmade Jewelry"/>
         <meta property="og:description" content="Coastal soul. A little sparkle. A lot of you."/>
         <meta property="og:type" content="website"/>
-        <meta property="og:image" content="https://www.maisonluciallc.com/arm-party/photos/ocean-stack.webp"/>
-        <meta property="og:url" content="https://maisonluciallc.com/arm-party"/>
+        <meta property="og:image" content="https://www.maisonluciallc.com/celeste-et-maison/photos/ocean-stack.webp"/>
+        <meta property="og:url" content="https://www.maisonluciallc.com/celeste-et-maison"/>
         <meta name="theme-color" content="#174b48"/>
-        <link rel="canonical" href="https://maisonluciallc.com/arm-party"/>
+        <link rel="canonical" href="https://www.maisonluciallc.com/celeste-et-maison"/>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap"/>
       </Head>
       {showMarket && <a className="ap-announcement" href="#market">VERO BEACH POP-UP <span>·</span> SUNDAY, DECEMBER 13 <span>↗</span></a>}
       <header className="ap-header">
-        <a className="ap-brand" href="/arm-party" aria-label="Arm Party home"><span>Arm Party</span><small>HANDMADE JEWELRY</small></a>
-        <nav aria-label="Arm Party navigation"><a href="/arm-party/shop">Shop</a><a href="#market-photos">Market Photos</a><a href="#edits">The Edits</a><a href="#collection">Collection</a><a href="#story">Our Story</a>{showMarket && <a href="#market">Pop-up</a>}</nav>
-        <button className="ap-share" onClick={share} aria-label="Share Arm Party">Share <span aria-hidden="true">↗</span></button>
+        <a className="ap-brand" href="/celeste-et-maison" aria-label="Celeste et Maison home"><span>Celeste et Maison</span><small>HANDMADE JEWELRY</small></a>
+        <nav aria-label="Celeste et Maison navigation"><a href="/celeste-et-maison/shop">Shop</a><a href="#market-photos">Market Photos</a><a href="#edits">The Edits</a><a href="#collection">Collection</a><a href="#story">Our Story</a>{showMarket && <a href="#market">Pop-up</a>}</nav>
+        <button className="ap-share" onClick={share} aria-label="Share Celeste et Maison">Share <span aria-hidden="true">↗</span></button>
       </header>
       {shareStatus && <div className="ap-status" role="status">{shareStatus}</div>}
       <main>
@@ -257,11 +257,11 @@ export default function ArmParty() {
             <h1 id="ap-title">A little coastal.<br/><em>A little couture.</em></h1>
             <p>Handmade jewelry for barefoot days, dressed-up nights, and every beautiful moment in between.</p>
             <a className="ap-button" href="#edits">Find your kind of sparkle <span>↗</span></a>
-            <div className="ap-hero-note">YOUR STYLE. YOUR STORY. YOUR ARM PARTY.</div>
+            <div className="ap-hero-note">YOUR STYLE. YOUR STORY. YOUR SPARKLE.</div>
           </div>
           <div className="ap-hero-visual">
             <div className="ap-visual-caption">THE ART OF ADORNMENT <span>01 — 03</span></div>
-            <img className="ap-hero-photo" src="/arm-party/photos/ocean-stack.webp" alt="Arm Party bracelets layered on a wrist beside turquoise ocean water" fetchPriority="high"/>
+            <img className="ap-hero-photo" src="/celeste-et-maison/photos/ocean-stack.webp" alt="Celeste et Maison bracelets layered on a wrist beside turquoise ocean water" fetchPriority="high"/>
             <div className="ap-visual-bottom"><span>Sunlight to starlight.</span><small>COASTAL SOUL / EVERYDAY GLAMOUR</small></div>
           </div>
         </section>
@@ -269,39 +269,39 @@ export default function ArmParty() {
         <section className="ap-edits ap-market-gallery" id="market-photos" aria-labelledby="ap-market-heading">
           <div className="ap-section-top"><div><div className="ap-kicker">VERO BEACH · DECEMBER 13, 2026</div><h2 id="ap-market-heading">{showMarket ? "Live from" : "Scenes from"} <em>the market.</em></h2></div><p>Handmade treasures in the Florida sunshine. Explore our festive display of bracelets, necklaces and colorful charms, photographed at our Vero Beach pop-up.</p></div>
           <div className="ap-grid ap-market-photo-grid">{marketPhotos.map(photo=><figure key={photo.image} className="ap-market-figure"><a href={photo.image} target="_blank" rel="noopener noreferrer" aria-label={"Enlarge market photo: "+photo.title}><img src={photo.image} alt={photo.alt} width="675" height="900" loading="lazy"/></a><figcaption>{photo.title}</figcaption></figure>)}</div>
-          <div className="ap-market-gallery-footer"><p>See something you love? Message us to ask about availability and pricing.</p><a className="ap-button" href={instagram} target="_blank" rel="noopener noreferrer">Connect with Arm Party <span>↗</span></a></div>
+          <div className="ap-market-gallery-footer"><p>See something you love? Message us to ask about availability and pricing.</p><a className="ap-button" href={instagram} target="_blank" rel="noopener noreferrer">Connect with Celeste et Maison <span>↗</span></a></div>
         </section>
         <section className="ap-edits" id="edits">
-          <div className="ap-section-top"><div><div className="ap-kicker">THE ARM PARTY MOOD</div><h2>Dress for <em>the moment.</em></h2></div><p>One style doesn't fit every day. Explore three moods, from ocean breezes to evening elegance.</p></div>
-          <div className="ap-grid">{looks.map(look => <article className="ap-edit" key={look.type}><div className={"ap-edit-image "+look.type}><div className="ap-card-label">{look.label}<span>{look.number}</span></div><img className="ap-edit-photo" src={"/arm-party/photos/"+editPhotos[look.type]+".webp"} alt={editAlts[look.type]} loading="lazy"/><div className="ap-card-note">ARM PARTY JEWELRY</div></div><h3>{look.name}</h3><p>{look.description}</p></article>)}</div>
+          <div className="ap-section-top"><div><div className="ap-kicker">THE CELESTE ET MAISON MOOD</div><h2>Dress for <em>the moment.</em></h2></div><p>One style doesn't fit every day. Explore three moods, from ocean breezes to evening elegance.</p></div>
+          <div className="ap-grid">{looks.map(look => <article className="ap-edit" key={look.type}><div className={"ap-edit-image "+look.type}><div className="ap-card-label">{look.label}<span>{look.number}</span></div><img className="ap-edit-photo" src={"/celeste-et-maison/photos/"+editPhotos[look.type]+".webp"} alt={editAlts[look.type]} loading="lazy"/><div className="ap-card-note">CELESTE ET MAISON JEWELRY</div></div><h3>{look.name}</h3><p>{look.description}</p></article>)}</div>
         </section>
         <section className="ap-collection" id="collection">
           <div className="ap-kicker">THE JEWELRY BOX</div><h2>Find your <em>kind of sparkle.</em></h2>
-          <p>Explore real Arm Party designs — ocean-inspired color, playful charms, luminous beads and statement stacks. A little inspiration for every mood.</p>
+          <p>Explore real Celeste et Maison designs — ocean-inspired color, playful charms, luminous beads and statement stacks. A little inspiration for every mood.</p>
           <div className="ap-filters" role="group" aria-label="Filter jewelry gallery">{categories.map(item => <button key={item} type="button" aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div>
           <div className="ap-gallery-count" aria-live="polite">{visiblePieces.length} gallery photographs</div>
           <div className="ap-grid ap-photo-grid">{visiblePieces.map(piece=><article className="ap-product" key={piece.image}><a href={piece.image} target="_blank" rel="noopener noreferrer" aria-label={"View larger photo: "+piece.name}><img src={piece.image} alt={piece.alt} width="373" height="495" loading="lazy"/></a><div className="ap-kicker">{piece.category}</div><h3>{piece.name}</h3></article>)}</div>
           <p className="ap-gallery-note">A gallery of current and past designs. Ask us about availability and pricing.</p>
           <a className="ap-button" href={instagram} target="_blank" rel="noopener noreferrer">See more & message us on Instagram <span>↗</span></a>
         </section>
-        {showMarket && <section className="ap-market" id="market"><div><div className="ap-kicker">COME SAY HELLO</div><h2>Let's make it <em>an Arm Party.</em></h2><p>Find us at a local Vero Beach market on Sunday, December 13. Come discover our handmade jewelry in person, find your favorites and meet the people behind the brand.</p></div><div className="ap-market-date"><span>SUNDAY</span><strong>13</strong><span>DECEMBER · VERO BEACH</span></div></section>}
-        <section className="ap-story" id="story"><div className="ap-story-art"><div>Arm Party</div><span>A LITTLE SPARKLE GOES A LONG WAY.</span></div><div className="ap-story-copy"><div className="ap-kicker">OUR STORY</div><h2>Jewelry with <em>a personality.</em></h2><p>Arm Party is our handmade jewelry brand, rooted in the playful, beautiful spirit of coastal Florida. We believe getting dressed should feel like an expression of who you are, not a set of rules.</p><p>Wear what makes you smile. Mix the pieces you love. Make the everyday feel like a special occasion.</p><a className="ap-text-link" href="#collection">Discover the collection ↗</a></div></section>
+        {showMarket && <section className="ap-market" id="market"><div><div className="ap-kicker">COME SAY HELLO</div><h2>Discover <em>Celeste et Maison.</em></h2><p>Find us at a local Vero Beach market on Sunday, December 13. Come discover our handmade jewelry in person, find your favorites and meet the people behind the brand.</p></div><div className="ap-market-date"><span>SUNDAY</span><strong>13</strong><span>DECEMBER · VERO BEACH</span></div></section>}
+        <section className="ap-story" id="story"><div className="ap-story-art"><div>Celeste et Maison</div><span>A LITTLE SPARKLE GOES A LONG WAY.</span></div><div className="ap-story-copy"><div className="ap-kicker">OUR STORY</div><h2>Jewelry with <em>a personality.</em></h2><p>Celeste et Maison is our handmade jewelry brand, rooted in the playful, beautiful spirit of coastal Florida. We believe getting dressed should feel like an expression of who you are, not a set of rules.</p><p>Wear what makes you smile. Mix the pieces you love. Make the everyday feel like a special occasion.</p><a className="ap-text-link" href="#collection">Discover the collection ↗</a></div></section>
       </main>
-      <footer className="ap-footer"><a className="ap-brand" href="/arm-party"><span>Arm Party</span><small>HANDMADE JEWELRY</small></a><div>Vero Beach, Florida<br/><small>Handmade. Worn your way.</small></div><div><a href="/arm-party/shop">Shop Arm Party</a><br/><a href="/arm-party/manage">Owner sign-in</a><br/><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><br/><a href="/">Maison Lucia</a><br/><button onClick={share}>Share Arm Party ↗</button></div><small className="ap-copyright">© 2026 Arm Party</small></footer>
+      <footer className="ap-footer"><a className="ap-brand" href="/celeste-et-maison"><span>Celeste et Maison</span><small>HANDMADE JEWELRY</small></a><div>Vero Beach, Florida<br/><small>Handmade. Worn your way.</small></div><div><a href="/celeste-et-maison/shop">Shop Celeste et Maison</a><br/><a href="/celeste-et-maison/manage">Owner sign-in</a><br/><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><br/><a href="/">Maison Lucia</a><br/><button onClick={share}>Share Celeste et Maison ↗</button></div><small className="ap-copyright">© 2026 Celeste et Maison</small></footer>
       <style jsx global>{`
         .ap{--ink:#173e3b;--teal:#1d5550;--gold:#c4a16e;--paper:#faf7f0;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",Arial,sans-serif;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow:hidden}
         .ap *{box-sizing:border-box}.ap a{text-decoration:none;color:inherit}.ap button{font:inherit;cursor:pointer}.ap button:focus-visible,.ap a:focus-visible{outline:2px solid #a8743b;outline-offset:5px}.ap h1,.ap h2,.ap h3{font-family:var(--serif);font-weight:500;line-height:.98;letter-spacing:-.035em;margin:0}.ap em{font-weight:400}.ap p{margin:0;color:#4c6560;line-height:1.75}.ap section{scroll-margin-top:20px}
         .ap-announcement{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 12px;text-align:center;background:#173e3b;color:#fff5df!important;font-size:10px;font-weight:500;letter-spacing:.18em}.ap-announcement span{color:#e4c18d}
-        .ap-header{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:18px clamp(20px,5vw,76px);border-bottom:1px solid #e7ded0;background:#faf7f0}.ap-brand{display:inline-flex;flex-direction:column;align-items:center;flex-shrink:0;line-height:1}.ap-brand>span{font-family:"Allura","Brush Script MT",cursive;font-size:48px;white-space:nowrap;letter-spacing:-.04em}.ap-brand small{font-size:9px;font-weight:500;letter-spacing:.22em;margin-top:3px}.ap-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,40px);font-size:12px}.ap-header nav a:hover,.ap-text-link:hover{text-decoration:underline;text-underline-offset:5px}.ap-share{border:1px solid #c6bba5;padding:9px 16px;background:transparent;color:var(--ink);font-size:12px!important;white-space:nowrap}.ap-status{padding:8px;text-align:center;background:#d9eae3;overflow-wrap:anywhere}
+        .ap-header{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:18px clamp(20px,5vw,76px);border-bottom:1px solid #e7ded0;background:#faf7f0}.ap-brand{display:inline-flex;flex-direction:column;align-items:center;flex-shrink:0;line-height:1}.ap-brand>span{font-family:var(--serif);font-size:clamp(32px,3.2vw,46px);white-space:nowrap;letter-spacing:-.035em}.ap-brand small{font-size:9px;font-weight:500;letter-spacing:.22em;margin-top:3px}.ap-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,40px);font-size:12px}.ap-header nav a:hover,.ap-text-link:hover{text-decoration:underline;text-underline-offset:5px}.ap-share{border:1px solid #c6bba5;padding:9px 16px;background:transparent;color:var(--ink);font-size:12px!important;white-space:nowrap}.ap-status{padding:8px;text-align:center;background:#d9eae3;overflow-wrap:anywhere}
         .ap-hero{display:grid;grid-template-columns:1fr 1fr;min-height:620px}.ap-hero-copy{padding:clamp(54px,8vw,124px) clamp(25px,6vw,96px);display:flex;align-items:flex-start;flex-direction:column;justify-content:center}.ap-kicker{font-size:10px;letter-spacing:.23em;font-weight:600;text-transform:uppercase;display:block}.ap-kicker i{display:inline-block;width:20px;height:1px;background:var(--gold);vertical-align:middle;margin-right:8px}.ap h1{font-size:clamp(66px,7.2vw,112px);margin:26px 0 24px}.ap h1 em{color:#42827a}.ap-hero-copy p{max-width:430px;font-size:19px;margin-bottom:31px}.ap-button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;background:var(--ink);color:#fff7e8!important;padding:16px 21px;font-size:13px;letter-spacing:.05em}.ap-button:hover{background:#326d65}.ap-button span{color:#e1c08b}.ap-hero-note{margin-top:35px;color:#777f71;font-size:9px;letter-spacing:.15em}.ap-hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:480px;isolation:isolate;background:radial-gradient(ellipse at 26% 16%,#b4dfd4 0,transparent 52%),radial-gradient(ellipse at 80% 92%,#083f40 0,transparent 65%),linear-gradient(135deg,#66b6b0,#1b7472 54%,#0e4f50);overflow:hidden;color:#fff6df}.ap-hero-visual:after{content:"";position:absolute;inset:22px;border:1px solid #f5e7c855;pointer-events:none;z-index:1}.ap-art{width:100%;max-height:100%;display:block;filter:drop-shadow(0 13px 20px #173e3b26)}.ap-hero-visual .ap-art{max-width:660px;width:94%;margin:30px 0}.ap-visual-caption{position:absolute;top:38px;left:39px;right:39px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.2em}.ap-visual-bottom{position:absolute;bottom:40px;left:39px;right:39px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.ap-visual-bottom>span{font-family:var(--serif);font-size:32px;font-style:italic;line-height:1}.ap-visual-bottom small{font-size:8px;letter-spacing:.17em;text-align:right}
         .ap-marquee{padding:15px 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,3vw,46px);background:#e9dfcf;font-size:9px;font-weight:600;letter-spacing:.18em}.ap-marquee b{color:#976a36;font-size:17px;font-weight:400}
         .ap-edits{max-width:1500px;margin:auto;padding:clamp(55px,7vw,105px) clamp(22px,6vw,90px)}.ap-section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:30px}.ap h2{font-size:clamp(48px,5.2vw,78px);margin-top:12px}.ap-section-top>p{max-width:330px;font-size:15px}.ap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.ap-edit-image{aspect-ratio:4/4.2;position:relative;display:flex;align-items:center;overflow:hidden}.ap-edit-image.coast{background:linear-gradient(145deg,#c4e7e0,#70b9b1 70%,#419792)}.ap-edit-image.day{background:linear-gradient(145deg,#f5ede1,#d8b79d)}.ap-edit-image.night{background:radial-gradient(ellipse at 30% 18%,#486560,#153937 65%,#102928);color:#f4e5c9}.ap-card-label{position:absolute;top:17px;left:17px;right:17px;display:flex;justify-content:space-between;font-size:9px;font-weight:600;letter-spacing:.15em}.ap-card-note{position:absolute;bottom:15px;left:17px;font-size:8px;letter-spacing:.18em;opacity:.8}.ap-edit h3,.ap-product h3{font-size:35px;margin:16px 0 8px}.ap-edit p{font-size:15px}.ap-product img{width:100%;aspect-ratio:1;object-fit:cover}
         .ap-collection{text-align:center;background:#e9f1eb;padding:clamp(55px,7vw,100px) 22px}.ap-collection>p{max-width:540px;margin:22px auto 0}.ap-divider{display:flex;align-items:center;justify-content:center;gap:15px;color:#967341;margin:24px auto}.ap-divider span{height:1px;background:#b5c5b8;width:65px}.ap-outline{border:1px solid #345e54;background:transparent;padding:12px 19px;color:var(--ink);font-size:13px!important}.ap-outline:hover{background:#d6e6da}.ap-collection .ap-grid{max-width:1100px;margin:30px auto}
         .ap-market{display:grid;grid-template-columns:1fr 230px;gap:40px;align-items:center;background:#1b4b47;color:#fff6e5;padding:clamp(45px,6vw,85px) clamp(22px,8vw,125px)}.ap-market p{color:#d7e7dc;max-width:650px;margin-top:22px}.ap-market .ap-kicker{color:#e6c794}.ap-market-date{text-align:center;border:1px solid #bba378;padding:20px 12px;display:flex;flex-direction:column;align-items:center}.ap-market-date span{font-size:10px;letter-spacing:.15em;color:#e6c794}.ap-market-date strong{font-family:var(--serif);font-size:110px;line-height:1;font-weight:400}
-        .ap-story{display:grid;grid-template-columns:1fr 1fr;max-width:1500px;margin:auto;padding:clamp(55px,7vw,100px) clamp(22px,6vw,90px);gap:clamp(28px,6vw,100px);align-items:center}.ap-story-art{min-height:340px;background:radial-gradient(ellipse at 35% 5%,#e9faf1 0,transparent 60%),radial-gradient(ellipse at 95% 90%,#479e9c 0,transparent 70%),linear-gradient(155deg,#b5ded5,#74c3bb 50%,#d8efdf);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;position:relative}.ap-story-art:after{content:"";position:absolute;inset:16px;border:1px solid #fff9e5aa;pointer-events:none}.ap-story-art>div{font-family:"Allura","Brush Script MT",cursive;font-size:clamp(70px,8vw,125px);line-height:1;color:#174b48}.ap-story-art>span{font-size:9px;letter-spacing:.16em}.ap-story-copy p{margin-top:18px}.ap-text-link{display:inline-block;margin-top:22px;border-bottom:1px solid #af9265;padding-bottom:4px;font-size:13px}
+        .ap-story{display:grid;grid-template-columns:1fr 1fr;max-width:1500px;margin:auto;padding:clamp(55px,7vw,100px) clamp(22px,6vw,90px);gap:clamp(28px,6vw,100px);align-items:center}.ap-story-art{min-height:340px;background:radial-gradient(ellipse at 35% 5%,#e9faf1 0,transparent 60%),radial-gradient(ellipse at 95% 90%,#479e9c 0,transparent 70%),linear-gradient(155deg,#b5ded5,#74c3bb 50%,#d8efdf);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;position:relative}.ap-story-art:after{content:"";position:absolute;inset:16px;border:1px solid #fff9e5aa;pointer-events:none}.ap-story-art>div{font-family:var(--serif);font-size:clamp(52px,5.7vw,88px);line-height:1;color:#174b48}.ap-story-art>span{font-size:9px;letter-spacing:.16em}.ap-story-copy p{margin-top:18px}.ap-text-link{display:inline-block;margin-top:22px;border-bottom:1px solid #af9265;padding-bottom:4px;font-size:13px}
         .ap-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px;background:#133b38;color:#f4e9d6;padding:35px clamp(22px,6vw,90px);font-size:13px}.ap-footer small{color:#d0cfb7}.ap-footer button{border:0;padding:0;background:none;color:inherit;font-size:13px}.ap-footer button:hover,.ap-footer a:hover{text-decoration:underline}.ap-copyright{width:100%;border-top:1px solid #ffffff26;padding-top:15px;font-size:11px}
-        @media(max-width:800px){.ap-header{flex-wrap:wrap;gap:10px;padding:15px 20px}.ap-header nav{order:3;width:100%;padding-top:9px;border-top:1px solid #e7ded0;gap:20px}.ap-brand>span{font-size:43px}.ap-hero{grid-template-columns:1fr;min-height:auto}.ap-hero-copy{padding:48px 24px 46px}.ap h1{font-size:clamp(65px,13vw,95px)}.ap-hero-visual{min-height:340px;aspect-ratio:1.12}.ap-hero-visual .ap-art{max-height:440px}.ap-section-top{display:block}.ap-section-top>p{margin-top:13px}.ap-grid{gap:14px}.ap-edit h3{font-size:28px}.ap-edit p{font-size:14px}.ap-story{gap:25px}.ap-story-art{min-height:280px}}
-        @media(max-width:540px){.ap-announcement{font-size:9px;letter-spacing:.1em;gap:8px}.ap-header nav{gap:15px;font-size:11px}.ap-hero-copy p{font-size:17px}.ap-hero-visual:after{inset:14px}.ap-visual-caption{top:27px;left:27px;right:27px;font-size:8px}.ap-visual-bottom{bottom:26px;left:27px;right:27px}.ap-visual-bottom>span{font-size:26px}.ap-visual-bottom small{font-size:7px}.ap-marquee{gap:7px 15px;font-size:8px}.ap-marquee b{font-size:12px}.ap-grid{grid-template-columns:1fr;gap:30px}.ap-edit-image{aspect-ratio:1.18}.ap-edit-image .ap-art{max-height:100%}.ap-edit h3{font-size:36px}.ap-market{grid-template-columns:1fr;gap:25px}.ap-market-date{max-width:220px;width:100%}.ap-story{grid-template-columns:1fr}.ap-footer{align-items:flex-start;gap:22px}.ap-footer>.ap-brand{width:100%;align-items:flex-start}.ap-footer>.ap-brand small{margin-left:5px}}
+        @media(max-width:800px){.ap-header{flex-wrap:wrap;gap:10px;padding:15px 20px}.ap-header nav{order:3;width:100%;padding-top:9px;border-top:1px solid #e7ded0;gap:20px}.ap-brand>span{font-size:36px}.ap-hero{grid-template-columns:1fr;min-height:auto}.ap-hero-copy{padding:48px 24px 46px}.ap h1{font-size:clamp(65px,13vw,95px)}.ap-hero-visual{min-height:340px;aspect-ratio:1.12}.ap-hero-visual .ap-art{max-height:440px}.ap-section-top{display:block}.ap-section-top>p{margin-top:13px}.ap-grid{gap:14px}.ap-edit h3{font-size:28px}.ap-edit p{font-size:14px}.ap-story{gap:25px}.ap-story-art{min-height:280px}}
+        @media(max-width:540px){.ap-brand>span{font-size:29px}.ap-header{gap:8px}.ap-announcement{font-size:9px;letter-spacing:.1em;gap:8px}.ap-header nav{gap:15px;font-size:11px}.ap-hero-copy p{font-size:17px}.ap-hero-visual:after{inset:14px}.ap-visual-caption{top:27px;left:27px;right:27px;font-size:8px}.ap-visual-bottom{bottom:26px;left:27px;right:27px}.ap-visual-bottom>span{font-size:26px}.ap-visual-bottom small{font-size:7px}.ap-marquee{gap:7px 15px;font-size:8px}.ap-marquee b{font-size:12px}.ap-grid{grid-template-columns:1fr;gap:30px}.ap-edit-image{aspect-ratio:1.18}.ap-edit-image .ap-art{max-height:100%}.ap-edit h3{font-size:36px}.ap-market{grid-template-columns:1fr;gap:25px}.ap-market-date{max-width:220px;width:100%}.ap-story{grid-template-columns:1fr}.ap-footer{align-items:flex-start;gap:22px}.ap-footer>.ap-brand{width:100%;align-items:flex-start}.ap-footer>.ap-brand small{margin-left:5px}}
         .ap-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 65%;z-index:-2}.ap-hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10292877 0,transparent 24%,transparent 70%,#102928bb 100%)}.ap-hero-visual:after{border-color:#fff6df88}.ap-visual-caption,.ap-visual-bottom{z-index:2;text-shadow:0 1px 5px #163e3b}.ap-edit-photo{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.ap-edit-image{aspect-ratio:3/3.65}.ap-card-label,.ap-card-note{z-index:1;color:white;text-shadow:0 1px 4px #0009;background:#183e38aa;padding:6px 9px}.ap-card-note{font-size:8px}.ap-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:27px auto 12px}.ap-filters button{border:1px solid #9bb4a6;background:transparent;color:#173e3b;padding:9px 16px;font-size:12px;border-radius:30px}.ap-filters button[aria-pressed="true"]{background:#173e3b;color:#fff8e9;border-color:#173e3b}.ap-gallery-count{font-size:12px;color:#4c6560}.ap-collection .ap-photo-grid{max-width:1240px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;text-align:left}.ap-product a{display:block;overflow:hidden;background:#d8e5df}.ap-product img{display:block;aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;transition:transform .25s ease}.ap-product a:hover img{transform:scale(1.035)}.ap-product .ap-kicker{margin-top:12px;font-size:9px;letter-spacing:.13em}.ap-product h3{font-size:28px;margin:5px 0 0}.ap-collection .ap-gallery-note{font-size:13px;margin:26px auto 18px}.ap-collection .ap-button{margin:0 auto}.ap-product a:focus-visible{outline-offset:3px}@media(max-width:800px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ap-hero-photo{object-position:50% 64%}}@media(max-width:540px){.ap-collection .ap-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.ap-product h3{font-size:24px}.ap-filters button{padding:8px 11px;font-size:11px}.ap-hero-visual{aspect-ratio:1;min-height:350px}.ap-hero-photo{object-position:50% 67%}.ap-edit-image{aspect-ratio:3/3.2}}.ap-market-gallery{max-width:none;background:#f2eadc;border-bottom:1px solid #dfd4c1}.ap-market-gallery .ap-section-top,.ap-market-gallery .ap-market-photo-grid,.ap-market-gallery-footer{max-width:1320px;margin-left:auto;margin-right:auto}.ap-market-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ap-market-figure{margin:0;min-width:0}.ap-market-figure a{display:block;background:#e5ddd0;overflow:hidden}.ap-market-figure img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}.ap-market-figure figcaption{font-family:var(--serif);font-size:25px;line-height:1.15;margin-top:9px}.ap-market-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px}.ap-market-gallery-footer p{font-size:14px}@media(max-width:650px){.ap-market-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.ap-market-figure figcaption{font-size:22px}.ap-market-gallery-footer{flex-direction:column;align-items:flex-start}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
       `}</style>
     </div>
