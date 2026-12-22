@@ -1,0 +1,48 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const {randomUUID}=require('node:crypto');const {PGlite}=require('@electric-sql/pglite');
+const {schema}=require('../lib/arm-party-store');const C=require('../lib/celeste-checkout');
+const live={CELESTE_CHECKOUT_MODE:'live',VERCEL_ENV:'production',CELESTE_STRIPE_LIVE_SECRET_KEY:'rk_live_fake',CELESTE_STRIPE_LIVE_WEBHOOK_SECRET:'whsec_fake',CELESTE_TAX_VERIFIED:'true',CELESTE_CHECKOUT_OPEN:'true',CELESTE_RATE_LIMIT_SECRET:'test-only-checkout-rate-limit-secret'};
+const sandbox={CELESTE_CHECKOUT_MODE:'test',VERCEL_ENV:'preview',CELESTE_STRIPE_TEST_ACCOUNT_ID:'acct_sandbox123',CELESTE_STRIPE_TEST_SECRET_KEY:'rk_test_fake',CELESTE_STRIPE_TEST_WEBHOOK_SECRET:'whsec_sandbox',CELESTE_ISOLATED_TEST_DB:'true',CELESTE_TEST_ORIGIN:'https://preview.example.com',CELESTE_CHECKOUT_OPEN:'true',CELESTE_RATE_LIMIT_SECRET:'test-only-checkout-rate-limit-secret'};
+test('only dedicated account and correct mode can enable checkout; closure keeps reconciliation available',()=>{
+ assert.equal(C.ready(live),true);assert.equal(C.config(live).account,C.ACCOUNT);assert.equal(C.ready({...live,CELESTE_CHECKOUT_OPEN:'false'}),false);assert.ok(C.config({...live,CELESTE_CHECKOUT_OPEN:'false'}));assert.equal(C.ready({...live,CELESTE_TAX_VERIFIED:'false'}),false);assert.equal(C.ready({...live,CELESTE_STRIPE_LIVE_SECRET_KEY:'rk_test_no'}),false);assert.equal(C.ready({...live,VERCEL_ENV:'preview'}),false);assert.equal(C.ready(sandbox),true);assert.equal(C.ready({...sandbox,VERCEL_ENV:'production'}),false);assert.equal(C.ready({...sandbox,CELESTE_ISOLATED_TEST_DB:'false'}),false);assert.equal(C.ready({...sandbox,CELESTE_STRIPE_TEST_ACCOUNT_ID:C.ACCOUNT}),false);assert.equal(C.ready({...sandbox,CELESTE_TEST_ORIGIN:'https://www.maisonluciallc.com'}),false);assert.equal(C.ready({STRIPE_MODE:'live',STRIPE_LIVE_SECRET_KEY:'rk_live_fake',STRIPE_LIVE_WEBHOOK_SECRET:'whsec_fake'}),false);assert.equal(C.moneyShipping(5000),700);assert.equal(C.moneyShipping(5001),0);
+ assert.throws(()=>C.normalizeCart({cartKey:randomUUID(),items:[{id:randomUUID(),quantity:0}]}));
+ const id=randomUUID();assert.throws(()=>C.normalizeCart({cartKey:randomUUID(),items:[{id,quantity:1},{id,quantity:1}]}));
+});
+test('PostgreSQL checkout reserves inventory, recovers lost responses, reconciles signed-event payload references, and never double releases',async()=>{
+ const pg=new PGlite();await pg.exec('CREATE ROLE anon; CREATE ROLE authenticated;');await pg.exec(schema);await pg.exec(fs.readFileSync('scripts/celeste-checkout-schema.sql','utf8'));
+ const q=(sql,args)=>sql.includes('pg_advisory_')?Promise.resolve({rows:[]}):pg.query(sql,args);const db={query:q,connect:async()=>({query:q,release(){}})};
+ const st=C.config(sandbox),items=[randomUUID(),randomUUID(),randomUUID(),randomUUID()];
+ for(const id of items)await q("INSERT INTO ap_products(id,name,category,price_cents,published,quantity) VALUES($1,'Test necklace','Necklaces',3500,true,1)",[id]);
+ const get=async id=>(await q('SELECT quantity FROM ap_products WHERE id=$1',[id])).rows[0].quantity;
+ const lookup=async key=>(await q('SELECT * FROM ap_checkout_orders WHERE cart_key=$1',[key])).rows[0];
+ const sessions=new Map(),byKey=new Map();let createCount=0,loseResponse=true,webhookBeforeSave=false;
+ const stripe={accounts:{retrieve:async()=>({id:st.account,charges_enabled:true})},checkout:{sessions:{create:async(params,opts)=>{
+  assert.equal(params.ui_mode,'hosted_page');assert.equal(params.automatic_tax.enabled,true);assert.deepEqual(params.shipping_address_collection.allowed_countries,['US']);assert.equal(params.line_items[0].price_data.unit_amount,3500);assert.equal(params.line_items[0].price_data.product_data.tax_code,C.TAX_CODE);assert.equal(params.line_items[0].price_data.tax_behavior,'exclusive');assert.ok(!params.payment_method_types);assert.ok(opts.idempotencyKey.startsWith('celeste-order-'));
+  if(byKey.has(opts.idempotencyKey)){assert.deepEqual(params,byKey.get(opts.idempotencyKey).params);return {...sessions.get(byKey.get(opts.idempotencyKey).id)};}
+  const id='cs_test_'+(++createCount),subtotal=params.line_items.reduce((sum,l)=>sum+l.quantity*l.price_data.unit_amount,0);
+  const session={id,client_reference_id:params.client_reference_id,metadata:params.metadata,livemode:false,currency:'usd',mode:'payment',amount_subtotal:subtotal,status:'open',payment_status:'unpaid',url:'https://checkout.stripe.com/c/pay/'+id};sessions.set(id,session);byKey.set(opts.idempotencyKey,{params,id});
+  if(loseResponse){loseResponse=false;throw Error('network lost after Stripe created session');}
+  if(webhookBeforeSave){Object.assign(session,{status:'complete',payment_status:'paid',amount_total:3850+700,total_details:{amount_tax:350,amount_shipping:700},automatic_tax:{status:'complete'},payment_intent:{id:'pi_test_'+id,status:'succeeded'},collected_information:{shipping_details:{name:'Test Customer',address:{country:'US'}}},customer_details:{email:'test@example.invalid'}});await C.reconcileEvent(db,stripe,st,{type:'checkout.session.completed',id:'evt_pre_save',livemode:false,data:{object:session}});}
+  return {...session};},retrieve:async id=>({...sessions.get(id)})}}};
+ const mk=(id,key=randomUUID())=>C.normalizeCart({cartKey:key,items:[{id,quantity:1}]});const cart=mk(items[0]);
+ try{
+  await assert.rejects(C.createOrResume(db,stripe,st,cart),/temporarily unavailable/);assert.equal(await get(items[0]),0);assert.equal((await lookup(cart.key)).state,'creating');
+  await assert.rejects(C.createOrResume(db,stripe,st,mk(items[0])),/no longer available/);assert.equal(await get(items[0]),0);
+  await assert.rejects(C.holdMarket(db,{id:randomUUID(),productId:items[0],quantity:1}),/not available/);
+  const open=await C.createOrResume(db,stripe,st,cart);assert.equal(open.state,'open');assert.equal(createCount,1);
+  const order=await lookup(cart.key);assert.equal(order.shipping_cents,700);assert.equal(order.subtotal_cents,3500);
+  const status=await C.orderStatus(db,cart.key,false);assert.equal(status.state,'open');assert.ok(status.url);assert.ok(!('customer_email' in status));await assert.rejects(C.orderStatus(db,cart.key,true),/not found/);
+  // No release for a late failure event if the freshly retrieved Stripe session is still open.
+  await C.reconcileEvent(db,stripe,st,{type:'checkout.session.async_payment_failed',id:'evt_early',livemode:false,data:{object:sessions.get(order.stripe_session_id)}});assert.equal(await get(items[0]),0);
+  Object.assign(sessions.get(order.stripe_session_id),{status:'expired'});
+  const ev={type:'checkout.session.expired',id:'evt_expired',livemode:false,data:{object:sessions.get(order.stripe_session_id)}};
+  await C.reconcileEvent(db,stripe,st,ev);await C.reconcileEvent(db,stripe,st,ev);assert.equal(await get(items[0]),1);assert.equal((await lookup(cart.key)).state,'released');assert.equal((await C.createOrResume(db,stripe,st,cart)).state,'released');
+  const holding=randomUUID();await C.holdMarket(db,{id:holding,productId:items[1],quantity:1});await C.holdMarket(db,{id:holding,productId:items[1],quantity:1});assert.equal(await get(items[1]),0);await assert.rejects(C.createOrResume(db,stripe,st,mk(items[1])),/no longer available/);await C.finishMarket(db,holding,'released');await C.finishMarket(db,holding,'released');assert.equal(await get(items[1]),1);
+  const completed=randomUUID();await C.holdMarket(db,{id:completed,productId:items[1],quantity:1});await C.finishMarket(db,completed,'completed',3500);await C.finishMarket(db,completed,'completed',3500);assert.equal(await get(items[1]),0);assert.equal((await q('SELECT count(*)::int AS n FROM ap_market_sales WHERE id=$1',[completed])).rows[0].n,1);await assert.rejects(C.finishMarket(db,completed,'released'),/already closed/);
+  webhookBeforeSave=true;const paid=mk(items[2]);assert.equal((await C.createOrResume(db,stripe,st,paid)).state,'paid');const paidOrder=await lookup(paid.key);assert.equal(paidOrder.state,'paid');assert.equal(paidOrder.total_cents,4550);assert.equal(await get(items[2]),0);assert.equal((await C.createOrResume(db,stripe,st,paid)).state,'paid');
+  // Stale expiration payload must not override the freshly retrieved paid session.
+  await C.reconcileEvent(db,stripe,st,{type:'checkout.session.expired',id:'evt_stale',livemode:false,data:{object:{...sessions.get(paidOrder.stripe_session_id),status:'expired'}}});assert.equal((await lookup(paid.key)).state,'paid');assert.equal(await get(items[2]),0);
+  const refundStripe={...stripe,charges:{retrieve:async()=>({id:'ch_test_jewelry',payment_intent:paidOrder.stripe_payment_intent,livemode:false,currency:'usd',amount:4550,amount_refunded:1000})},paymentIntents:{retrieve:async()=>({id:paidOrder.stripe_payment_intent,livemode:false,metadata:{brand:'celeste-et-maison',order_id:paidOrder.id}})}};const refundEvent={type:'charge.refunded',id:'evt_refund',livemode:false,data:{object:{id:'ch_test_jewelry'}}};await C.reconcileEvent(db,refundStripe,st,refundEvent);await C.reconcileEvent(db,refundStripe,st,refundEvent);assert.equal((await lookup(paid.key)).refunded_cents,1000);assert.equal(await get(items[2]),0);
+  await assert.rejects(C.createOrResume(db,{...stripe,accounts:{retrieve:async()=>({id:'acct_wrong'})}},st,mk(items[3])),/account could not be verified/);assert.equal(await get(items[3]),1);
+  const security=await q("SELECT relrowsecurity,has_table_privilege('anon',oid,'SELECT') AS public_read FROM pg_class WHERE relname IN ('ap_checkout_orders','ap_checkout_events','ap_market_holds')");assert.equal(security.rows.length,3);assert.ok(security.rows.every(x=>x.relrowsecurity&&!x.public_read));
+ }finally{await pg.close();}
+});

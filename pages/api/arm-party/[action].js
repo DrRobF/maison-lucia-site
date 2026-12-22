@@ -1,6 +1,7 @@
 const { database }=require('../../../lib/portal-db');
 const { hash }=require('../../../lib/portal-model');
 const { uuid,fail,integer,product,validatePublish,schema,serialize,randomUUID }=require('../../../lib/arm-party-store');
+const {ready:checkoutReady,config:checkoutSettings,holdMarket,finishMarket}=require('../../../lib/celeste-checkout');
 const fields='id,name,description,category,price_cents,quantity,published,version,updated_at,jsonb_array_length(photos) AS photo_count';
 async function owner(db,req){
  const token=String(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('ml_portal='))?.slice(10)||'';
@@ -19,7 +20,7 @@ export default async function handler(req,res){
   if(req.method==='POST'){sameOrigin(req);if(!String(req.headers['content-type']||'').startsWith('application/json'))fail('JSON required.',415);}
   const db=database();
   if(action==='catalog'){
-   try{const r=await db.query('SELECT '+fields+' FROM ap_products WHERE published=true ORDER BY created_at DESC LIMIT 500');return res.json({ready:true,checkoutEnabled:false,products:r.rows.map(serialize)});}
+   try{const r=await db.query('SELECT '+fields+' FROM ap_products WHERE published=true ORDER BY created_at DESC LIMIT 500');let checkoutEnabled=false;if(checkoutReady()){const check=await db.query("SELECT to_regclass('public.ap_checkout_orders') AS orders,to_regclass('public.ap_checkout_events') AS events,to_regclass('public.ap_market_holds') AS holds");checkoutEnabled=!!check.rows[0]?.orders&&!!check.rows[0]?.events&&!!check.rows[0]?.holds;}return res.json({ready:true,checkoutEnabled,products:r.rows.map(serialize)});}
    catch(e){if(e.code==='42P01')return res.json({ready:false,checkoutEnabled:false,products:[]});throw e;}
   }
   if(action==='photo'){
@@ -37,10 +38,13 @@ export default async function handler(req,res){
   if(action==='owner'){
    try{const r=await db.query('SELECT '+fields+' FROM ap_products ORDER BY created_at DESC LIMIT 500');
     const s=await db.query('SELECT id,product_name,quantity,total_cents,created_at FROM ap_market_sales ORDER BY created_at DESC LIMIT 100');
-    return res.json({ready:true,products:r.rows.map(serialize),sales:s.rows});}
+    const tables=await db.query("SELECT to_regclass('public.ap_checkout_orders') AS orders,to_regclass('public.ap_market_holds') AS holds");const orders=tables.rows[0]?.orders?(await db.query("SELECT id,state,lines,subtotal_cents,shipping_cents,tax_cents,total_cents,refunded_cents,customer_email,shipping_details,created_at,paid_at,fulfilled_at,review_reason FROM ap_checkout_orders WHERE livemode=$1 ORDER BY created_at DESC LIMIT 100",[checkoutSettings()?.live??true])).rows:[];const holds=tables.rows[0]?.holds?(await db.query("SELECT * FROM ap_market_holds WHERE state='held' ORDER BY created_at LIMIT 100")).rows:[];return res.json({ready:true,products:r.rows.map(serialize),sales:s.rows,orders,holds,marketHoldsEnabled:!!tables.rows[0]?.holds,checkoutEnabled:checkoutReady()&&!!tables.rows[0]?.orders&&!!tables.rows[0]?.holds});}
    catch(e){if(e.code==='42P01')return res.json({ready:false,products:[],sales:[]});throw e;}
   }
   const body=req.body||{};
+  if(action==='market-hold'){return res.json(await holdMarket(db,{id:body.id,productId:body.productId,quantity:body.quantity}));}
+  if(action==='market-finish'){return res.json(await finishMarket(db,body.id,body.state,body.totalCents));}
+  if(action==='mark-shipped'){if(!uuid.test(body.id||''))fail('Order not found.',404);const r=await db.query("UPDATE ap_checkout_orders SET fulfilled_at=COALESCE(fulfilled_at,now()),updated_at=now() WHERE id=$1 AND livemode=$2 AND state='paid' AND refunded_cents=0 RETURNING id",[body.id,checkoutSettings()?.live??true]);if(!r.rows[0])fail('Only confirmed paid orders can be marked shipped.',409);return res.json({saved:true});}
   if(action==='save'){
    const p=product(body);
    if(!body.id){
