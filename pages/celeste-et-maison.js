@@ -212,14 +212,27 @@ const looks = [
 ];
 
 export default function CelesteEtMaison() {
-  const [showMarket, setShowMarket] = useState(true);
+  const [showMarket, setShowMarket] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
   const [category, setCategory] = useState("All");
+  const [shopPreview, setShopPreview] = useState([]);
   const visiblePieces = category === "All" ? pieces : pieces.filter(piece => piece.category === category);
   const editPhotos = {coast:"seaside-muse",day:"pastel-charm",night:"midnight-gold"};
   const editAlts = {coast:"Jewelry beside a seashell and turquoise water",day:"Pastel charm bracelets",night:"Black and gold-tone bracelet stack"};
   useEffect(() => {
     setShowMarket(Date.now() < Date.parse("2026-12-14T00:00:00-05:00"));
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/celeste-et-maison/catalog", {cache:"no-store", signal:controller.signal})
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!Array.isArray(data?.products)) return;
+        const available = data.products.filter(p => p.quantity > 0 && p.photo_count > 0);
+        const picks = ["Bracelets", "Necklaces", "Earrings"].map(type => available.find(p => p.category === type)).filter(Boolean);
+        setShopPreview([...picks, ...available.filter(p => !picks.includes(p))].slice(0, 4));
+      }).catch(() => {});
+    return () => controller.abort();
   }, []);
   async function share() {
     const url = "https://www.maisonluciallc.com/celeste-et-maison";
@@ -246,8 +259,8 @@ export default function CelesteEtMaison() {
       {showMarket && <a className="ap-announcement" href="#market">VERO BEACH POP-UP <span>·</span> SUNDAY, DECEMBER 13 <span>↗</span></a>}
       <header className="ap-header">
         <a className="ap-brand" href="/celeste-et-maison" aria-label="Celeste et Maison home"><span>Celeste et Maison</span><small>HANDMADE JEWELRY</small></a>
-        <nav aria-label="Celeste et Maison navigation"><a href="/celeste-et-maison/shop" className="ap-nav-shop">Shop</a><a href="#edits">The Edits</a><a href="#collection">Inspiration</a><a href="#story">Our Story</a><a href="#market-photos">Market Photos</a>{showMarket && <a href="#market">Pop-up</a>}</nav>
-        <button className="ap-share" onClick={share} aria-label="Share Celeste et Maison">Share <span aria-hidden="true">↗</span></button>
+        <nav aria-label="Celeste et Maison navigation"><a href="#edits">The Edits</a><a href="#collection">Inspiration</a><a href="#story">Our Story</a><a href="#market-photos">Market Photos</a>{showMarket && <a href="#market">Pop-up</a>}</nav>
+        <a className="ap-header-shop" href="/celeste-et-maison/shop">Shop now <span aria-hidden="true">↗</span></a>
       </header>
       {shareStatus && <div className="ap-status" role="status">{shareStatus}</div>}
       <main>
@@ -256,8 +269,8 @@ export default function CelesteEtMaison() {
             <span className="ap-kicker"><i/> MADE BY HAND · VERO BEACH, FL</span>
             <h1 id="ap-title">Quietly<br/><em>unforgettable.</em></h1>
             <p>Handcrafted jewelry inspired by the coast, the warmth of gold and the beauty of everyday moments.</p>
-            <a className="ap-button" href="/celeste-et-maison/shop">Shop the collection <span>↗</span></a>
-            <a className="ap-text-link" href="#edits">Discover your style</a>
+            <a className="ap-button ap-hero-shop" href="/celeste-et-maison/shop">Shop jewelry now <span aria-hidden="true">↗</span></a>
+            <p className="ap-shop-info">Bracelets, necklaces &amp; earrings · Secure online checkout</p>
           </div>
           <div className="ap-hero-visual">
             
@@ -266,6 +279,19 @@ export default function CelesteEtMaison() {
           </div>
         </section>
         <div className="ap-marquee"><span>HANDCRAFTED IN FLORIDA</span><b>✧</b><span>ONE-OF-A-KIND STYLE</span><b>✧</b><span>FREE US SHIPPING OVER $50</span></div>
+        <section className="ap-shop-preview" aria-labelledby="ap-shop-heading">
+          <div className="ap-section-top">
+            <div><div className="ap-kicker">AVAILABLE TO SHOP</div><h2 id="ap-shop-heading">Find your <em>next favorite.</em></h2></div>
+            <a className="ap-button ap-preview-button" href="/celeste-et-maison/shop">Browse all jewelry <span aria-hidden="true">↗</span></a>
+          </div>
+          {shopPreview.length > 0 && <a className="ap-preview-grid" href="/celeste-et-maison/shop" aria-label="Browse available jewelry in the shop">
+            {shopPreview.map(product => <article className="ap-preview-piece" key={product.id}>
+              <img src={"/api/celeste-et-maison/photo?id="+encodeURIComponent(product.id)+"&index=0&v="+encodeURIComponent(product.version)} alt={product.name} loading="lazy"/>
+              <h3>{product.name}</h3>
+              <p>{new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(product.price_cents/100)}</p>
+            </article>)}
+          </a>}
+        </section>
         <section className="ap-edits" id="edits">
           <div className="ap-section-top"><div><div className="ap-kicker">THE CELESTE ET MAISON MOOD</div><h2>Make every day <em>beautiful.</em></h2></div><p>One style doesn't fit every day. Explore three moods, from ocean breezes to evening elegance.</p></div>
           <div className="ap-grid">{looks.map(look => <article className="ap-edit" key={look.type}><div className={"ap-edit-image "+look.type}><div className="ap-card-label">{look.label}</div><img className="ap-edit-photo" src={"/celeste-et-maison/photos/"+editPhotos[look.type]+".webp"} alt={editAlts[look.type]} loading="lazy"/></div><h3>{look.name}</h3><p>{look.description}</p></article>)}</div>
@@ -318,6 +344,20 @@ export default function CelesteEtMaison() {
         @media(max-width:800px){.ap-hero{grid-template-columns:1fr;min-height:0}.ap-hero-copy{padding:48px 24px 38px}.ap h1{font-size:clamp(54px,10.8vw,83px)}.ap-hero-visual{margin:0 16px 16px;min-height:0;aspect-ratio:1.18}.ap-header nav{font-size:12px;gap:15px}.ap-story-art{min-height:250px}}
         @media(max-width:540px){.ap-header nav{font-size:11px;gap:10px 15px}.ap h1{font-size:clamp(47px,10.9vw,58px)}.ap-hero-copy p{font-size:17px}.ap-hero-visual{aspect-ratio:1.04}.ap-visual-bottom>span{font-size:25px}.ap-market-gallery .ap-market-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-market-figure figcaption{font-size:21px}}
         @media(prefers-reduced-motion:reduce){.ap-product img{transition:none}}
+        /* Make the store entrance unmistakable, without changing the boutique aesthetic. */
+        .ap{overflow:clip}.ap section{scroll-margin-top:120px}
+        .ap-header{position:sticky;top:0;z-index:30;box-shadow:0 3px 16px #392c210c}
+        .ap-header-shop{flex-shrink:0;background:#244c46;color:#fff7e8!important;border:1px solid #244c46;padding:12px 20px;display:inline-flex;align-items:center;gap:20px;font-size:14px;font-weight:600;letter-spacing:.045em;white-space:nowrap}
+        .ap-header-shop:hover,.ap-hero-shop:hover{background:#39665c}.ap-header-shop span,.ap-hero-shop span{color:#e6c794}
+        .ap-hero-copy .ap-hero-shop{width:min(100%,350px);font-size:clamp(17px,1.7vw,21px);font-weight:600;min-height:62px;box-shadow:0 5px 16px #244c4626;border-bottom:3px solid #b48a53;padding:15px 22px}
+        .ap-hero-copy .ap-shop-info{font-size:13px;color:#655841;margin:13px 0 0;line-height:1.45}
+        .ap-shop-preview{max-width:1500px;margin:auto;padding:clamp(42px,5vw,75px) clamp(22px,6vw,90px);border-bottom:1px solid #e5dac9}
+        .ap-shop-preview .ap-kicker{color:#836a46}.ap-shop-preview .ap-section-top{align-items:center;gap:20px;margin-bottom:24px}
+        .ap-preview-button{font-size:15px;white-space:nowrap}.ap-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+        .ap-preview-piece{min-width:0}.ap-preview-piece img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e8dfd1;border:1px solid #e5dac9;filter:brightness(1.08) saturate(1.06)}
+        .ap-preview-piece h3{font-size:clamp(22px,2vw,30px);margin:12px 0 4px;font-weight:500;line-height:1.12;color:#392c21}.ap-preview-piece p{font-size:15px;font-weight:500;color:#244c46}.ap-preview-grid:hover .ap-preview-piece h3{text-decoration:underline;text-underline-offset:3px}
+        @media(max-width:800px){.ap-header{padding:12px 18px}.ap-header-shop{padding:10px 15px;gap:12px}.ap-header nav{padding-top:7px}.ap-hero-copy{padding:34px 24px 30px}.ap-shop-preview .ap-section-top{display:flex;flex-wrap:wrap}.ap-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
+        @media(max-width:540px){.ap-brand>span{font-size:clamp(22px,6.3vw,28px)}.ap-header{padding:10px 14px;gap:7px}.ap-header-shop{font-size:13px;padding:10px 12px;gap:8px}.ap-header nav{gap:9px 15px;padding-top:7px}.ap-hero-copy{padding:26px 22px 30px}.ap-hero-copy h1{margin:17px 0}.ap-hero-copy p{margin-bottom:22px}.ap-hero-copy .ap-hero-shop{width:100%}.ap-preview-button{width:100%}.ap-shop-preview .ap-section-top{margin-bottom:20px}}
       `}</style>
     </div>
   );
