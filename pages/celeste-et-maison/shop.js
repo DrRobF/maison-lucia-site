@@ -32,8 +32,11 @@ function JewelryPhoto({product,index=0,style,loading='lazy'}){
 
 export default function Shop(){
  const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
+ const [checkoutEnabled,setCheckoutEnabled]=useState(false),[paying,setPaying]=useState(false),[checkoutError,setCheckoutError]=useState(''),[pendingKey,setPendingKey]=useState('');
+ const checkoutLock=useRef(false);
  const dialog=useRef(null),previousFocus=useRef(null),closeButton=useRef(null);
- useEffect(()=>{fetch('/api/celeste-et-maison/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(d=>setItems(d.products)).catch(()=>setError('The collection is temporarily unavailable.')).finally(()=>setLoading(false));},[]);
+ useEffect(()=>{fetch('/api/celeste-et-maison/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{setItems(d.products);setCheckoutEnabled(d.checkoutEnabled===true);}).catch(()=>setError('The collection is temporarily unavailable.')).finally(()=>setLoading(false));},[]);
+ useEffect(()=>{try{const stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');if(stored?.key)setPendingKey(stored.key);}catch{}},[]);
  const selectedItem=items.find(p=>p.id===selected),visible=items.filter(p=>category==='All'||p.category===category);
  const lines=items.filter(p=>cart[p.id]).map(p=>({...p,count:Math.min(cart[p.id],p.quantity)})).filter(p=>p.count>0);
  const count=lines.reduce((n,p)=>n+p.count,0),subtotal=lines.reduce((n,p)=>n+p.count*p.price_cents,0);
@@ -47,6 +50,14 @@ export default function Shop(){
  function onDialogClose(){setPanel(null);previousFocus.current?.focus();}
  function showDetails(p){setSelected(p.id);setPhoto(0);openPanel('details');}
  function add(p){if(!p.quantity)return;setCart(old=>({...old,[p.id]:Math.min((old[p.id]||0)+1,p.quantity)}));openPanel('bag');}
+ async function startCheckout(){
+  if(checkoutLock.current||!checkoutEnabled||!lines.length)return;checkoutLock.current=true;setPaying(true);setCheckoutError('');
+  try{const items=lines.map(p=>({id:p.id,quantity:p.count})).sort((a,b)=>a.id.localeCompare(b.id));const fingerprint=JSON.stringify(items);let stored;try{stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');}catch{}
+   const key=stored?.fingerprint===fingerprint?stored.key:crypto.randomUUID();sessionStorage.setItem('celesteCheckout',JSON.stringify({key,fingerprint}));setPendingKey(key);
+   const r=await fetch('/api/celeste-et-maison/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cartKey:key,items})});const d=await r.json();if(!r.ok)throw Error(d.error||'Checkout unavailable.');
+   if(d.url)window.location.assign(d.url);else window.location.assign('/celeste-et-maison/order?key='+encodeURIComponent(d.key));
+  }catch(e){setCheckoutError(e.message||'Please retry this bag.');checkoutLock.current=false;setPaying(false);}
+ }
  function remove(p){setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}));}
  const inBag=p=>(cart[p.id]||0)>=p.quantity;
  return <div className={s.shell}>
@@ -55,12 +66,13 @@ export default function Shop(){
  <main className={s.main}>
  <div className={s.kicker}>Handmade jewelry · Vero Beach</div><h1>Shop the collection.</h1>
  <p>Every piece is an original, one-of-a-kind creation. Necklaces $35 · Bracelets $20 · Free shipping on purchases over $50.</p>
- <div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">message Celeste et Maison</a>.</div>
+ {!checkoutEnabled&&<div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">message Celeste et Maison</a>.</div>}
+ {pendingKey&&<p><a href={'/celeste-et-maison/order?key='+encodeURIComponent(pendingKey)}>Check your recent checkout</a></p>}
  <div className={s.filters}>{categories.map(c=><button key={c} className={category===c?s.button:s.secondary} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
  {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/celeste-et-maison#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
  {p.photo_count>0&&<button className={s.secondary} style={{padding:0,border:0,width:'100%'}} onClick={()=>showDetails(p)} aria-label={'View '+p.name}><JewelryPhoto product={p}/></button>}
  <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
- <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
+ <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity||paying} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
  </article>)}</div>}
  <button type="button" className={s.button} style={{position:'fixed',bottom:'max(16px, env(safe-area-inset-bottom))',right:16,zIndex:20,boxShadow:'0 3px 18px #173e3b33'}} onClick={()=>openPanel('bag')}>View bag ({count})</button>
  <dialog ref={dialog} className="ap-shop-dialog" aria-labelledby="ap-dialog-title" onClose={onDialogClose} onCancel={e=>{e.preventDefault();closePanel();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
@@ -71,17 +83,17 @@ export default function Shop(){
  {selectedItem.photo_count>0&&<><JewelryPhoto key={selectedItem.id+':'+photo} product={selectedItem} index={photo} loading="eager" style={{width:'100%',maxHeight:'48vh',objectFit:'contain',display:'block',background:'#f3eee6'}}/>
  {selectedItem.photo_count>1&&<div className={s.actions}>{Array.from({length:selectedItem.photo_count},(_,i)=><button key={i} className={photo===i?s.button:s.secondary} aria-pressed={photo===i} onClick={()=>setPhoto(i)}>Photo {i+1}</button>)}</div>}</>}
  <p>{selectedItem.description}</p><p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'}</p>
- <button className={s.button} disabled={!selectedItem.quantity} onClick={()=>inBag(selectedItem)?openPanel('bag'):add(selectedItem)}>{selectedItem.quantity&&inBag(selectedItem)?'View bag':'Add to bag'}</button>
+ <button className={s.button} disabled={!selectedItem.quantity||paying} onClick={()=>inBag(selectedItem)?openPanel('bag'):add(selectedItem)}>{selectedItem.quantity&&inBag(selectedItem)?'View bag':'Add to bag'}</button>
  </>}
  {panel==='bag'&&<>
  <h2 id="ap-dialog-title">Your bag ({count})</h2>
  {lines.length?lines.map(p=><div className={s.cartRow} key={p.id}>
  {p.photo_count>0&&<JewelryPhoto product={p} style={{width:60,height:75,objectFit:'cover',flexShrink:0}}/>}
- <span style={{flex:1}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</span><button className={s.secondary} onClick={()=>remove(p)}>Remove</button>
+ <span style={{flex:1}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</span><button className={s.secondary} disabled={paying} onClick={()=>remove(p)}>Remove</button>
  </div>):<p>Your bag is empty.</p>}
- <p><strong>Subtotal: {money(subtotal)}</strong></p>
- <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&<a className={s.button} href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">Message to purchase</a>}</div>
- <p className={s.small}>Online checkout is not open yet. Items in your bag are not reserved. Free shipping on purchases over $50. Shipping for other orders and applicable tax will be confirmed before payment. No payment will be collected here.</p>
+ <p><strong>Subtotal: {money(subtotal)}</strong></p>{count>0&&<p>US shipping: {subtotal>5000?'Free':'$7.00'}{checkoutEnabled?' · Applicable sales tax calculated at checkout':''}</p>}
+ <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&(checkoutEnabled?<button type="button" className={s.button} disabled={paying} onClick={startCheckout}>{paying?'Opening checkout…':'Secure checkout'}</button>:<a className={s.button} href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">Message to purchase</a>)}</div>
+ {checkoutError&&<p role="alert" className={s.error}>{checkoutError}</p>}<p className={s.small}>{checkoutEnabled?'The bag alone does not reserve pieces. Starting secure checkout temporarily reserves available jewelry. Stripe collects your payment and shipping address.':'Online checkout is not open yet. Items in your bag are not reserved. No payment will be collected here.'} Free US shipping on purchases over $50.</p>
  </>}
  </div></dialog>
  <style jsx>{`

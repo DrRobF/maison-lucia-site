@@ -10,12 +10,13 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "heic-convert": "2.1.0",
     "next": "14.2.35",
     "pg": "^8.16.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "stripe": "22.6.0",
-    "heic-convert": "2.1.0"
+    "stripe-celeste": "npm:stripe@23.2.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.14"
