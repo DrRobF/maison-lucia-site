@@ -1,5 +1,6 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
+import {trackActivity} from "../lib/celeste-activity-client";
 
 // Editorial gallery labels describe photographed designs, not confirmed SKU names.
 const pieces = [
@@ -212,6 +213,7 @@ const looks = [
 ];
 
 export default function CelesteEtMaison() {
+  useEffect(()=>{trackActivity('landing_view');},[]);
   const [showMarket, setShowMarket] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
   const [category, setCategory] = useState("All");

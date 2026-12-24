@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import {useEffect,useRef,useState} from 'react';
 import s from '../../styles/ArmPartyStore.module.css';
+import {trackActivity} from '../../lib/celeste-activity-client';
 
 const categories=['All','Bracelets','Necklaces','Earrings','Other'];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
@@ -34,6 +35,7 @@ export default function Shop(){
  const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
  const [checkoutEnabled,setCheckoutEnabled]=useState(false),[paying,setPaying]=useState(false),[checkoutError,setCheckoutError]=useState(''),[pendingKey,setPendingKey]=useState('');
  const checkoutLock=useRef(false);
+ useEffect(()=>{trackActivity('shop_view');},[]);
  const dialog=useRef(null),previousFocus=useRef(null),closeButton=useRef(null);
  useEffect(()=>{fetch('/api/celeste-et-maison/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{setItems(d.products);setCheckoutEnabled(d.checkoutEnabled===true);}).catch(()=>setError('The collection is temporarily unavailable.')).finally(()=>setLoading(false));},[]);
  useEffect(()=>{try{const stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');if(stored?.key)setPendingKey(stored.key);}catch{}},[]);
@@ -48,17 +50,17 @@ export default function Shop(){
  function openPanel(next){if(!panel)previousFocus.current=document.activeElement;setPanel(next);}
  function closePanel(){setPanel(null);}
  function onDialogClose(){setPanel(null);previousFocus.current?.focus();}
- function showDetails(p){setSelected(p.id);setPhoto(0);openPanel('details');}
- function add(p){if(!p.quantity)return;setCart(old=>({...old,[p.id]:Math.min((old[p.id]||0)+1,p.quantity)}));openPanel('bag');}
+ function showDetails(p){trackActivity('product_view',p.id,count);setSelected(p.id);setPhoto(0);openPanel('details');}
+ function add(p){if(!p.quantity||inBag(p))return;trackActivity('bag_add',p.id,count+1);setCart(old=>({...old,[p.id]:Math.min((old[p.id]||0)+1,p.quantity)}));openPanel('bag');}
  async function startCheckout(){
-  if(checkoutLock.current||!checkoutEnabled||!lines.length)return;checkoutLock.current=true;setPaying(true);setCheckoutError('');
+  if(checkoutLock.current||!checkoutEnabled||!lines.length)return;checkoutLock.current=true;setPaying(true);setCheckoutError('');trackActivity('checkout_attempt',null,count);
   try{const items=lines.map(p=>({id:p.id,quantity:p.count})).sort((a,b)=>a.id.localeCompare(b.id));const fingerprint=JSON.stringify(items);let stored;try{stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');}catch{}
    const key=stored?.fingerprint===fingerprint?stored.key:crypto.randomUUID();sessionStorage.setItem('celesteCheckout',JSON.stringify({key,fingerprint}));setPendingKey(key);
    const r=await fetch('/api/celeste-et-maison/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cartKey:key,items})});const d=await r.json();if(!r.ok)throw Error(d.error||'Checkout unavailable.');
-   if(d.url)window.location.assign(d.url);else window.location.assign('/celeste-et-maison/order?key='+encodeURIComponent(d.key));
+   if(d.url){trackActivity('checkout_started',null,count);window.location.assign(d.url);}else window.location.assign('/celeste-et-maison/order?key='+encodeURIComponent(d.key));
   }catch(e){setCheckoutError(e.message||'Please retry this bag.');checkoutLock.current=false;setPaying(false);}
  }
- function remove(p){setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}));}
+ function remove(p){if(!cart[p.id])return;trackActivity('bag_remove',p.id,Math.max(0,count-1));setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}));}
  const inBag=p=>(cart[p.id]||0)>=p.quantity;
  return <div className={s.shell}>
  <Head><title>Shop Celeste et Maison | Handmade Jewelry</title><meta name="description" content="Shop original, handmade Celeste et Maison jewelry in Vero Beach, Florida."/><link rel="canonical" href="https://www.maisonluciallc.com/celeste-et-maison/shop"/></Head>
