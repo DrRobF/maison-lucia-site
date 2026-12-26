@@ -280,7 +280,7 @@ export default function CelesteEtMaison() {
             <div className="ap-visual-bottom"><span>From sunlight to starlight.</span></div>
           </div>
         </section>
-        <div className="ap-marquee"><span>HANDCRAFTED IN FLORIDA</span><b>✧</b><span>ONE-OF-A-KIND STYLE</span><b>✧</b><span>FREE US SHIPPING OVER $50</span></div>
+        <div className="ap-marquee"><span>HANDCRAFTED IN FLORIDA</span><b>✧</b><span>ONE-OF-A-KIND STYLE</span><b>✧</b><span>FREE US SHIPPING · NO MINIMUM</span></div>
         <section className="ap-shop-preview" aria-labelledby="ap-shop-heading">
           <div className="ap-section-top">
             <div><div className="ap-kicker">AVAILABLE TO SHOP</div><h2 id="ap-shop-heading">Find your <em>next favorite.</em></h2></div>
