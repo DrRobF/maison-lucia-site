@@ -65,12 +65,12 @@ export default function Shop(){
  const inBag=p=>(cart[p.id]||0)>=p.quantity;
  return <div className={s.shell}>
  <Head><title>Shop Celeste et Maison | Handmade Jewelry</title><meta name="description" content="Shop original, handmade Celeste et Maison jewelry in Vero Beach, Florida."/><link rel="canonical" href="https://www.maisonluciallc.com/celeste-et-maison/shop"/></Head>
- <header className={s.header}><a className={s.brand} href="/celeste-et-maison">Celeste et Maison</a><nav className={s.links}><a href="/celeste-et-maison">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
+ <header className={s.header}><nav className={s.links}><a href="/celeste-et-maison">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
  <main className={s.main}>
  <section className={s.shopHero} aria-labelledby="shop-title">
  <div className={s.heroCopy}>
  <div className={s.kicker}>Handmade jewelry · Vero Beach</div>
- <h1 id="shop-title">Shop the collection.</h1>
+ <h1 id="shop-title"><img src="/celeste-wordmark.png" alt="Céleste et Maison" width="1090" height="390" /></h1>
  <p>One-of-a-kind jewelry, handcrafted with a coastal spirit. Necklaces $35 · Bracelets $20.</p>
  <div className={s.heroOffer}><strong>Free US shipping</strong><span>On every order. No minimum.</span></div>
  <a className={s.button} href="#collection" onClick={()=>setCategory('Necklaces')}>Explore necklaces</a>
@@ -87,7 +87,7 @@ export default function Shop(){
  <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
  <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity||paying} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
  </article>)}</div>}
- <button type="button" className={s.button} style={{position:'fixed',bottom:'max(16px, env(safe-area-inset-bottom))',right:16,zIndex:20,boxShadow:'0 3px 18px #173e3b33'}} onClick={()=>openPanel('bag')}>View bag ({count})</button>
+ <button type="button" className={s.button} style={{position:'fixed',bottom:'max(16px, env(safe-area-inset-bottom))',right:16,zIndex:20,boxShadow:'0 3px 18px #402e1c33'}} onClick={()=>openPanel('bag')}>View bag ({count})</button>
  <dialog ref={dialog} className="ap-shop-dialog" aria-labelledby="ap-dialog-title" onClose={onDialogClose} onCancel={e=>{e.preventDefault();closePanel();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
  <div className="ap-dialog-body">
  <button ref={closeButton} type="button" className={s.secondary} style={{float:'right',marginLeft:12}} onClick={closePanel} aria-label="Close">Close ×</button>
@@ -110,7 +110,7 @@ export default function Shop(){
  </>}
  </div></dialog>
  <style jsx>{`
- .ap-shop-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:1px solid #dfd4c5;background:#faf7f0;color:#173e3b;overflow:auto;overscroll-behavior:contain}
+ .ap-shop-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:1px solid #dfd4c5;background:#fcf9f6;color:#402e1c;overflow:auto;overscroll-behavior:contain}
  .ap-shop-dialog::backdrop{background:rgba(16,39,36,.64)}
  .ap-dialog-body{padding:20px;min-width:0}
  .ap-dialog-body h2{margin:0 0 20px;font-size:28px;line-height:1.15}
