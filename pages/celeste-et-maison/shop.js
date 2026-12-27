@@ -87,6 +87,7 @@ export default function Shop(){
  <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
  <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity||paying} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
  </article>)}</div>}
+ <footer className="ap-shop-footer"><a className="ap-studio-link" href="/celeste-et-maison/manage">Studio</a></footer>
  <button type="button" className={s.button} style={{position:'fixed',bottom:'max(16px, env(safe-area-inset-bottom))',right:16,zIndex:20,boxShadow:'0 3px 18px #402e1c33'}} onClick={()=>openPanel('bag')}>View bag ({count})</button>
  <dialog ref={dialog} className="ap-shop-dialog" aria-labelledby="ap-dialog-title" onClose={onDialogClose} onCancel={e=>{e.preventDefault();closePanel();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
  <div className="ap-dialog-body">
@@ -110,6 +111,8 @@ export default function Shop(){
  </>}
  </div></dialog>
  <style jsx>{`
+ .ap-shop-footer{margin-top:32px;padding-top:10px;border-top:1px solid #dfd4c5;text-align:center}
+ .ap-studio-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
  .ap-shop-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:1px solid #dfd4c5;background:#fcf9f6;color:#402e1c;overflow:auto;overscroll-behavior:contain}
  .ap-shop-dialog::backdrop{background:rgba(16,39,36,.64)}
  .ap-dialog-body{padding:20px;min-width:0}
