@@ -8,3 +8,28 @@
 
 .heroCopy .button{background:linear-gradient(115deg,#796e68,#605651);color:#fffaf3;border-color:#caa661;box-shadow:inset 0 1px #f5db9c66}
 .heroCopy .button:hover{background:#605651;border-color:#ac823e}
+
+/* Keep the shop navigation and hero stable while inventory loads. */
+@media (max-width:700px) {
+  .header:has(+ .main .shopHero) {
+    position:sticky; top:0; z-index:20; background:#fcf9f6; padding:7px 14px;
+  }
+  .header:has(+ .main .shopHero) .links a { display:flex; align-items:center; min-height:44px }
+  .header:has(+ .main .shopHero) .secondary { min-height:44px; min-width:84px }
+  .header:has(+ .main .shopHero) + .main { padding:12px 12px 48px }
+  .header:has(+ .main .shopHero) + .main > button.button[style*="fixed"] { display:none }
+  .shopHero { grid-template-columns:minmax(0,1fr); margin-bottom:14px }
+  .heroCopy { padding:18px 16px 14px; text-align:center }
+  .heroCopy .kicker { font-size:clamp(10px,2.7vw,11px); letter-spacing:.13em; line-height:1.4; text-wrap:balance }
+  .main .heroCopy h1 { margin:8px 0 }
+  .heroCopy h1 img { margin:0 auto; max-width:280px; aspect-ratio:1090/390 }
+  .heroCopy p { margin:0 auto 14px; font-size:14px; line-height:1.5; text-wrap:balance }
+  .heroOffer,.heroCopy .button { width:100%; max-width:390px; margin-inline:auto; box-sizing:border-box }
+  .heroOffer { background:#f4ede2; color:#574940; border:1px solid #dfc99f; padding:10px; gap:2px; margin-bottom:8px }
+  .heroOffer strong { font-size:21px }
+  .heroOffer span { color:inherit; font-size:13px }
+  .heroCopy .button { min-height:44px; line-height:18px }
+  .heroPhotos { box-sizing:border-box; height:clamp(184px,60vw,320px); overflow:hidden }
+  .shopHero + .filters { scroll-margin-top:72px; margin:14px 0; justify-content:center; gap:6px }
+  .shopHero + .filters button { min-height:44px; padding:8px 11px }
+}
