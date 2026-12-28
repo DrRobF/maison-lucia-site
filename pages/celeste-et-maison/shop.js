@@ -65,6 +65,18 @@ export default function Shop(){
  const inBag=p=>(cart[p.id]||0)>=p.quantity;
  return <div className={s.shell}>
  <Head><title>Shop Celeste et Maison | Handmade Jewelry</title><meta name="description" content="Shop original, handmade Celeste et Maison jewelry in Vero Beach, Florida."/><link rel="canonical" href="https://www.maisonluciallc.com/celeste-et-maison/shop"/></Head>
+ <style>{`.cm-pair{position:relative;display:block}
+.cm-worn{display:none;pointer-events:none;background:#faf6ef}
+.cm-pair:hover .cm-worn,.cm-pair:focus-visible .cm-worn{display:block}
+.cm-worn img{object-fit:contain!important;aspect-ratio:auto!important;height:100%}
+@media (hover:hover) and (pointer:fine){
+ .cm-worn{position:absolute;z-index:8;left:100%;top:0;width:115%;height:100%;border:4px solid white;box-sizing:border-box;box-shadow:0 6px 22px #36241538}
+ article:nth-child(even) .cm-worn{left:auto;right:100%}
+}
+@media (hover:none),(pointer:coarse){
+ .cm-pair .cm-worn{display:block;margin-top:4px}
+ .cm-worn img{height:auto}
+}`}</style>
  <header className={s.header}><nav className={s.links}><a href="/celeste-et-maison">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
  <main className={s.main}>
  <section className={s.shopHero} aria-labelledby="shop-title">
@@ -83,7 +95,8 @@ export default function Shop(){
  {pendingKey&&<p><a href={'/celeste-et-maison/order?key='+encodeURIComponent(pendingKey)}>Check your recent checkout</a></p>}
  <div className={s.filters} id="collection">{categories.map(c=><button key={c} className={category===c?s.button:s.secondary} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
  {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/celeste-et-maison#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
- {p.photo_count>0&&<button className={s.secondary} style={{padding:0,border:0,width:'100%'}} onClick={()=>showDetails(p)} aria-label={'View '+p.name}><JewelryPhoto product={p}/></button>}
+ {p.photo_count>0&&<button className={s.secondary+' cm-pair'} style={{padding:0,border:0,width:'100%'}} onClick={()=>showDetails(p)} aria-label={'View '+p.name}><JewelryPhoto product={p}/>
+ {p.photo_count>1&&<span className="cm-worn" aria-hidden="true"><JewelryPhoto product={p} index={p.photo_count-1}/></span>}</button>}
  <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
  <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity||paying} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
  </article>)}</div>}
