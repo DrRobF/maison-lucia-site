@@ -1,3 +1,4 @@
+import {lengthsFor} from '../../lib/celeste-lengths';
 import Head from 'next/head';
 import {useEffect,useRef,useState} from 'react';
 import s from '../../styles/ArmPartyStore.module.css';
@@ -34,6 +35,22 @@ function JewelryPhoto({product,index=0,style,loading='lazy'}){
 export default function Shop(){
  const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
  const [checkoutEnabled,setCheckoutEnabled]=useState(false),[paying,setPaying]=useState(false),[checkoutError,setCheckoutError]=useState(''),[pendingKey,setPendingKey]=useState('');
+ const [sizes,setSizes]=useState({});
+ function lengthPicker(p){
+   const options=lengthsFor(p.id);
+   if(!options.length||!p.quantity)return null;
+   return <div style={{margin:'12px 0',minWidth:0}}>
+    <label style={{display:'block',fontSize:15}}>Finished length
+     <select required aria-label={p.name+' length in inches'} disabled={paying}
+       style={{display:'block',marginTop:5,width:'100%',padding:'10px 6px',background:'white',color:'#402e1c',border:'1px solid #ad9678',fontSize:16}}
+       value={sizes[p.id]||''} onChange={e=>{const value=Number(e.target.value);setSizes(old=>({...old,[p.id]:value}));setCheckoutError('');}}>
+       <option value="">Choose length</option>
+       {options.map(n=><option value={n} key={n}>{n} inches</option>)}
+     </select>
+    </label>
+    {options[0]===6&&<small>Outside 6–8 inches? <a href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noopener noreferrer">Contact us</a> before ordering.</small>}
+   </div>;
+ }
  const checkoutLock=useRef(false);
  useEffect(()=>{trackActivity('shop_view');},[]);
  const dialog=useRef(null),previousFocus=useRef(null),closeButton=useRef(null);
@@ -53,9 +70,10 @@ export default function Shop(){
  function onDialogClose(){setPanel(null);previousFocus.current?.focus();}
  function showDetails(p){trackActivity('product_view',p.id,count);setSelected(p.id);setPhoto(0);openPanel('details');}
  function add(p){if(!p.quantity||inBag(p))return;trackActivity('bag_add',p.id,count+1);setCart(old=>({...old,[p.id]:Math.min((old[p.id]||0)+1,p.quantity)}));openPanel('bag');}
+ const needsLength=lines.some(p=>lengthsFor(p.id).length&&!sizes[p.id]);
  async function startCheckout(){
-  if(checkoutLock.current||!checkoutEnabled||!lines.length)return;checkoutLock.current=true;setPaying(true);setCheckoutError('');trackActivity('checkout_attempt',null,count);
-  try{const items=lines.map(p=>({id:p.id,quantity:p.count})).sort((a,b)=>a.id.localeCompare(b.id));const fingerprint=JSON.stringify(items);let stored;try{stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');}catch{}
+  if(needsLength||checkoutLock.current||!checkoutEnabled||!lines.length)return;checkoutLock.current=true;setPaying(true);setCheckoutError('');trackActivity('checkout_attempt',null,count);
+  try{const items=lines.map(p=>({id:p.id,quantity:p.count,...(sizes[p.id]?{lengthInches:sizes[p.id]}:{})})).sort((a,b)=>a.id.localeCompare(b.id));const fingerprint=JSON.stringify(items);let stored;try{stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');}catch{}
    const key=stored?.fingerprint===fingerprint?stored.key:crypto.randomUUID();sessionStorage.setItem('celesteCheckout',JSON.stringify({key,fingerprint}));setPendingKey(key);
    const r=await fetch('/api/celeste-et-maison/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cartKey:key,items})});const d=await r.json();if(!r.ok)throw Error(d.error||'Checkout unavailable.');
    if(d.url){trackActivity('checkout_started',null,count);window.location.assign(d.url);}else window.location.assign('/celeste-et-maison/order?key='+encodeURIComponent(d.key));
@@ -109,17 +127,18 @@ export default function Shop(){
  <h2 id="ap-dialog-title">{selectedItem.name}</h2>
  {selectedItem.photo_count>0&&<><JewelryPhoto key={selectedItem.id+':'+photo} product={selectedItem} index={photo} loading="eager" style={{width:'100%',maxHeight:'48vh',objectFit:'contain',display:'block',background:'#f3eee6'}}/>
  {selectedItem.photo_count>1&&<div className={s.actions}>{Array.from({length:selectedItem.photo_count},(_,i)=><button key={i} className={photo===i?s.button:s.secondary} aria-pressed={photo===i} onClick={()=>setPhoto(i)}>Photo {i+1}</button>)}</div>}</>}
- <p>{selectedItem.description}</p><p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'}</p>
+ <p>{selectedItem.description}</p>{lengthPicker(selectedItem)}<p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'}</p>
  <button className={s.button} disabled={!selectedItem.quantity||paying} onClick={()=>inBag(selectedItem)?openPanel('bag'):add(selectedItem)}>{selectedItem.quantity&&inBag(selectedItem)?'View bag':'Add to bag'}</button>
  </>}
  {panel==='bag'&&<>
  <h2 id="ap-dialog-title">Your bag ({count})</h2>
- {lines.length?lines.map(p=><div className={s.cartRow} key={p.id}>
+ {lines.length?lines.map(p=><div key={p.id}><div className={s.cartRow}>
  {p.photo_count>0&&<JewelryPhoto product={p} style={{width:60,height:75,objectFit:'cover',flexShrink:0}}/>}
- <span style={{flex:1}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</span><button className={s.secondary} disabled={paying} onClick={()=>remove(p)}>Remove</button>
- </div>):<p>Your bag is empty.</p>}
+ <div style={{flex:1,minWidth:0}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</div><button className={s.secondary} disabled={paying} onClick={()=>remove(p)}>Remove</button>
+ </div>{lengthPicker(p)}</div>):<p>Your bag is empty.</p>}
  <p><strong>Subtotal: {money(subtotal)}</strong></p>{count>0&&<p>US shipping: Free{checkoutEnabled?' · Applicable sales tax calculated at checkout':''}</p>}
- <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&(checkoutEnabled?<button type="button" className={s.button} disabled={paying} onClick={startCheckout}>{paying?'Opening checkout…':'Secure checkout'}</button>:<a className={s.button} href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">Message to purchase</a>)}</div>
+ <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&(checkoutEnabled?<button type="button" className={s.button} disabled={paying||needsLength} onClick={startCheckout}>{paying?'Opening checkout…':'Secure checkout'}</button>:<a className={s.button} href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">Message to purchase</a>)}</div>
+ {needsLength&&<p role="status">Choose a length for each adjustable piece to continue.</p>}
  {checkoutError&&<p role="alert" className={s.error}>{checkoutError}</p>}<p className={s.small}>{checkoutEnabled?'The bag alone does not reserve pieces. Starting secure checkout temporarily reserves available jewelry. Stripe collects your payment and shipping address.':'Online checkout is not open yet. Items in your bag are not reserved. No payment will be collected here.'} Free US shipping on every order, no minimum.</p>
  </>}
  </div></dialog>
