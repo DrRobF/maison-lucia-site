@@ -48,6 +48,13 @@ export default function Shop(){
        {options.map(n=><option value={n} key={n}>{n} inches</option>)}
      </select>
     </label>
+    {p.category==='Necklaces'&&<details style={{marginTop:8}}>
+      <summary style={{cursor:'pointer',padding:'8px 0',color:'#60462d',textDecoration:'underline',textUnderlineOffset:3}}>See necklace length guide</summary>
+      <figure style={{margin:'4px 0 12px',maxWidth:400}}>
+       <img src="/celeste-et-maison/necklace-length-guide.svg" width="400" height="385" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Seven necklace lengths on the same neck. From highest to lowest: 16, 18, 20, 22, 24, 26 and 28 inches."/>
+       <figcaption style={{fontSize:14,lineHeight:1.45,marginTop:8}}>Placement varies with your neck size and the shape of the necklace. For your best fit, lay a necklace you like flat and measure it end to end, including the clasp.</figcaption>
+      </figure>
+    </details>}
     {options[0]===6&&<small>Outside 6–8 inches? <a href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noopener noreferrer">Contact us</a> before ordering.</small>}
    </div>;
  }
