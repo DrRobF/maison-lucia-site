@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 385" role="img" aria-labelledby="title desc">
+  <title id="title">Necklace length guide</title>
+  <desc id="desc">Seven chains on one neck, from 16 inches near the base of the neck to 28 inches lower on the chest. Positions are approximate.</desc>
+  <rect width="400" height="385" rx="16" fill="#faf6ef"/>
+  <path d="M145 -8 C151 24 153 55 139 79 C127 98 101 107 65 115 C30 123 8 133 -8 155 L-8 390 H408 V155 C392 133 370 123 335 115 C299 107 273 98 261 79 C247 55 249 24 255 -8" fill="#ecd2b9" stroke="#ae8a70" stroke-width="2"/>
+  <path d="M145 0 Q159 34 190 43 Q200 46 210 43 Q241 34 255 0" fill="#e6c6aa" stroke="#ba987d" stroke-width="1.6"/>
+  <path d="M83 119 Q129 122 168 140 M317 119 Q271 122 232 140" fill="none" stroke="#caa88e" stroke-width="2" stroke-linecap="round"/>
+  <g>
+    <path d="M144 88 C138 115 151 139 200 139 S262 115 256 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="129" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="144" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">16 in</text>
+  </g>
+  <g>
+    <path d="M142 88 C136 115 149 174 200 174 S264 115 258 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="164" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="179" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">18 in</text>
+  </g>
+  <g>
+    <path d="M140 88 C134 115 147 209 200 209 S266 115 260 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="199" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="214" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">20 in</text>
+  </g>
+  <g>
+    <path d="M138 88 C132 115 145 244 200 244 S268 115 262 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="234" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="249" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">22 in</text>
+  </g>
+  <g>
+    <path d="M136 88 C130 115 143 279 200 279 S270 115 264 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="269" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="284" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">24 in</text>
+  </g>
+  <g>
+    <path d="M134 88 C128 115 141 314 200 314 S272 115 266 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="304" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="319" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">26 in</text>
+  </g>
+  <g>
+    <path d="M132 88 C126 115 139 349 200 349 S274 115 268 88" fill="none" stroke="#886026" stroke-width="2.5"/>
+    <rect x="177" y="339" width="46" height="20" rx="10" fill="#fff7e9"/>
+    <text x="200" y="354" text-anchor="middle" fill="#4e3628" font-family="Arial, sans-serif" font-size="15">28 in</text>
+  </g>
+</svg>
