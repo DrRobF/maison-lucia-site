@@ -32,8 +32,30 @@ function JewelryPhoto({product,index=0,style,loading='lazy'}){
  return <img key={src} src={src} alt={product.name+(index?' photo '+(index+1):'')} loading={loading} onLoad={correctExposure} style={{...style,filter:'brightness('+brightness+') saturate(1.12) contrast(0.98)'}}/>;
 }
 
-export default function Shop(){
- const [items,setItems]=useState([]),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
+const shopUrl='https://www.maisonluciallc.com/celeste-et-maison/shop';
+const productUrl=p=>shopUrl+'?piece='+encodeURIComponent(p.id);
+
+export async function getServerSideProps({query,res}){
+ const {database}=require('../../lib/portal-db');
+ try{
+  const {rows}=await database().query('SELECT id,name,description,category,price_cents,quantity,version,jsonb_array_length(photos) AS photo_count FROM ap_products WHERE published=true ORDER BY created_at DESC LIMIT 500');
+  const landing=rows.find(item=>item.id===query.piece)||null;
+  if(query.piece&&!landing)return {notFound:true};
+  return {props:{initialItems:rows,landing}};
+ }catch{
+  res.statusCode=503;
+  res.setHeader('Retry-After','60');
+  return {props:{initialItems:[],landing:null}};
+ }
+}
+
+export default function Shop({initialItems,landing}){
+ const title=landing ? landing.name+' | Handmade '+landing.category+' | Céleste et Maison' : 'Handmade Necklaces & Bracelets in Vero Beach | Céleste et Maison';
+ const description=landing ? landing.description : 'Shop one-of-a-kind beaded necklaces and bracelets handcrafted in Vero Beach, Florida. Free standard US shipping. Orders ship within 24 hours.';
+ const canonical=landing?productUrl(landing):shopUrl;
+ const shareImage=landing?.photo_count?'https://www.maisonluciallc.com'+image(landing):'https://www.maisonluciallc.com/celeste-et-maison/photos/market-shell-cone-necklaces.webp';
+ const structured=landing?{'@context':'https://schema.org','@type':'Product',name:landing.name,description,image:shareImage,sku:landing.id,brand:{'@type':'Brand',name:'Céleste et Maison'},offers:{'@type':'Offer',url:canonical,priceCurrency:'USD',price:(landing.price_cents/100).toFixed(2),availability:'https://schema.org/'+(landing.quantity?'InStock':'OutOfStock')}}:null;
+ const [items,setItems]=useState(initialItems),[category,setCategory]=useState('All'),[loading,setLoading]=useState(true),[error,setError]=useState(''),[cart,setCart]=useState({}),[selected,setSelected]=useState(null),[photo,setPhoto]=useState(0),[panel,setPanel]=useState(null);
  const [checkoutEnabled,setCheckoutEnabled]=useState(false),[paying,setPaying]=useState(false),[checkoutError,setCheckoutError]=useState(''),[pendingKey,setPendingKey]=useState('');
  const [sizes,setSizes]=useState({});
  function lengthPicker(p){
@@ -102,7 +124,12 @@ export default function Shop(){
  function remove(p){if(!cart[p.id])return;trackActivity('bag_remove',p.id,Math.max(0,count-1));setCart(old=>({...old,[p.id]:Math.max(0,(old[p.id]||0)-1)}));}
  const inBag=p=>(cart[p.id]||0)>=p.quantity;
  return <div className={s.shell}>
- <Head><title>Shop Celeste et Maison | Handmade Jewelry</title><meta name="description" content="Shop original, handmade Celeste et Maison jewelry in Vero Beach, Florida."/><link rel="canonical" href="https://www.maisonluciallc.com/celeste-et-maison/shop"/></Head>
+ <Head><title>{title}</title>
+ <meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+ <meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+ <meta property="og:url" content={canonical}/><meta property="og:image" content={shareImage}/>
+ {structured&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,'\\u003c')}}/>}
+ </Head>
  <style>{`.cm-pair{position:relative;display:block}
 .cm-worn{display:none;pointer-events:none;background:#faf6ef}
 .cm-pair:hover .cm-worn,.cm-pair:focus-visible .cm-worn{display:block}
@@ -117,6 +144,7 @@ export default function Shop(){
 }`}</style>
  <header className={s.header}><nav className={s.links}><a href="/celeste-et-maison">Home & gallery</a><button type="button" className={s.secondary} onClick={()=>openPanel('bag')}>Bag ({count})</button></nav></header>
  <main className={s.main}>
+ {landing&&<noscript><h1>{landing.name}</h1><p>{landing.description}</p><p>{money(landing.price_cents)} · {landing.quantity?'Available':'Sold out'}</p></noscript>}
  <section className={s.shopHero} aria-labelledby="shop-title">
  <div className={s.heroCopy}>
  <div className={s.kicker}>Handmade jewelry · Vero Beach</div>
@@ -132,10 +160,10 @@ export default function Shop(){
  {!checkoutEnabled&&!loading&&<div className={s.notice}>Our online boutique is getting ready. Browse the collection and save pieces in your bag; online checkout is not open yet. For purchases now, <a href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">message Celeste et Maison</a>.</div>}
  {pendingKey&&<p><a href={'/celeste-et-maison/order?key='+encodeURIComponent(pendingKey)}>Check your recent checkout</a></p>}
  <div className={s.filters} id="collection">{categories.map(c=><button key={c} className={category===c?s.button:s.secondary} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
- {loading?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/celeste-et-maison#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
+ {loading&&!items.length?<p>Opening the collection…</p>:error?<p role="alert">{error}</p>:!visible.length?<p>New pieces will appear here as they are added. <a href="/celeste-et-maison#collection">Explore our jewelry gallery.</a></p>:<div className={s.grid}>{visible.map(p=><article className={s.card} key={p.id}>
  {p.photo_count>0&&<button className={s.secondary+' cm-pair'} style={{padding:0,border:0,width:'100%'}} onClick={()=>showDetails(p)} aria-label={'View '+p.name}><JewelryPhoto product={p}/>
  {p.photo_count>1&&<span className="cm-worn" aria-hidden="true"><JewelryPhoto product={p} index={p.photo_count-1}/></span>}</button>}
- <h3>{p.name}</h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
+ <h3><a href={productUrl(p)} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();showDetails(p);}}}>{p.name}</a></h3><p>{money(p.price_cents)}</p><p className={s.small}>{p.quantity?'Available':'Sold out'}</p>
  <div className={s.actions}><button className={s.secondary} onClick={()=>showDetails(p)}>Details</button><button className={s.button} disabled={!p.quantity||paying} onClick={()=>inBag(p)?openPanel('bag'):add(p)}>{p.quantity&&inBag(p)?'View bag':'Add to bag'}</button></div>
  </article>)}</div>}
  <footer className="ap-shop-footer"><a className="ap-studio-link" href="/celeste-et-maison/manage">Studio</a></footer>
