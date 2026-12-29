@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.maisonluciallc.com/celeste-et-maison/sitemap.xml
