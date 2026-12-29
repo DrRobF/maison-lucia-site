@@ -122,7 +122,7 @@ export default function Shop(){
  <div className={s.kicker}>Handmade jewelry · Vero Beach</div>
  <h1 id="shop-title"><img src="/celeste-wordmark.png" alt="Céleste et Maison" width="1090" height="390" /></h1>
  <p>One-of-a-kind jewelry, handcrafted with a coastal spirit. Necklaces $35 · Bracelets $20.</p>
- <div className={s.heroOffer}><strong>Free US shipping</strong><span>On every order. No minimum.</span></div>
+ <div className={s.heroOffer}><strong>Free US shipping</strong><span>Standard shipping on every order. Ships within 24 hours of ordering.</span></div>
  <a className={s.button} href="#collection" onClick={()=>setCategory('Necklaces')}>Explore necklaces</a>
  </div>
  <div className={s.heroPhotos}>
@@ -145,10 +145,13 @@ export default function Shop(){
  <button ref={closeButton} type="button" className={s.secondary} style={{float:'right',marginLeft:12}} onClick={closePanel} aria-label="Close">Close ×</button>
  {panel==='details'&&selectedItem&&<>
  <h2 id="ap-dialog-title">{selectedItem.name}</h2>
- <p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'} · Free US shipping</p>
+ <p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'} · Free standard US shipping</p>
+ <p>Ships within 24 hours of ordering.</p>
  {selectedItem.photo_count>0&&<><JewelryPhoto key={selectedItem.id+':'+photo} product={selectedItem} index={photo} loading="eager" style={{width:'100%',maxHeight:'48vh',objectFit:'contain',display:'block',background:'#f3eee6'}}/>
  {selectedItem.photo_count>1&&<div className={s.actions}>{Array.from({length:selectedItem.photo_count},(_,i)=><button key={i} className={photo===i?s.button:s.secondary} aria-pressed={photo===i} onClick={()=>setPhoto(i)}>Photo {i+1}</button>)}</div>}</>}
- <p>{selectedItem.description}</p>{lengthPicker(selectedItem)}
+ <p>{selectedItem.description}</p>
+ {['Necklaces','Bracelets'].includes(selectedItem.category)&&<p><strong>Necklace &amp; bracelet materials</strong><br/>We use nylon-coated inner wire except in pieces made with stainless steel wire. Our clasps are made of iron.</p>}
+ {lengthPicker(selectedItem)}
  <button className={s.button} disabled={!selectedItem.quantity||paying} onClick={()=>inBag(selectedItem)?openPanel('bag'):add(selectedItem)}>{selectedItem.quantity&&inBag(selectedItem)?'View bag':'Add to bag'}</button>
  </>}
  {panel==='bag'&&<>
@@ -157,7 +160,7 @@ export default function Shop(){
  {p.photo_count>0&&<JewelryPhoto product={p} style={{width:60,height:75,objectFit:'cover',flexShrink:0}}/>}
  <div style={{flex:1,minWidth:0}}>{p.name} × {p.count}<br/>{money(p.price_cents*p.count)}</div><button className={s.secondary} disabled={paying} onClick={()=>remove(p)}>Remove</button>
  </div>{lengthPicker(p)}</div>):<p>Your bag is empty.</p>}
- <p><strong>Subtotal: {money(subtotal)}</strong></p>{count>0&&<p>US shipping: Free{checkoutEnabled?' · Applicable sales tax calculated at checkout':''}</p>}
+ <p><strong>Subtotal: {money(subtotal)}</strong></p>{count>0&&<p>Free standard US shipping. Ships within 24 hours of ordering.{checkoutEnabled?' · Applicable sales tax calculated at checkout':''}</p>}
  <div className={s.actions}><button className={s.secondary} onClick={closePanel}>Continue shopping</button>{lines.length>0&&(checkoutEnabled?<button type="button" className={s.button} disabled={paying||needsLength} onClick={startCheckout}>{paying?'Opening checkout…':'Secure checkout'}</button>:<a className={s.button} href="https://www.instagram.com/celesteetmaison/" target="_blank" rel="noreferrer">Message to purchase</a>)}</div>
  {needsLength&&<p role="status">Choose a length for each adjustable piece to continue.</p>}
  {checkoutError&&<p role="alert" className={s.error}>{checkoutError}</p>}<p className={s.small}>{checkoutEnabled?'The bag alone does not reserve pieces. Starting secure checkout temporarily reserves available jewelry. Stripe collects your payment and shipping address.':'Online checkout is not open yet. Items in your bag are not reserved. No payment will be collected here.'} Free US shipping on every order, no minimum.</p>
