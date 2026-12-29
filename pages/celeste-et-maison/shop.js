@@ -58,6 +58,19 @@ export default function Shop(){
  useEffect(()=>{try{const stored=JSON.parse(sessionStorage.getItem('celesteCheckout')||'null');if(stored?.key)setPendingKey(stored.key);}catch{}},[]);
  const selectedItem=items.find(p=>p.id===selected),visible=items.filter(p=>category==='All'||p.category===category);
  const featured=items.filter(p=>p.category==='Necklaces'&&p.quantity>0&&p.photo_count>0).sort((a,b)=>{const rank=p=>p.name==='Midnight Tide'?0:p.name==='Seaside Dusk'?1:2;return rank(a)-rank(b);}).slice(0,2);
+ const openedLanding=useRef(false);
+ useEffect(()=>{
+  if(openedLanding.current || !items.length)return;
+  const productId=new URLSearchParams(window.location.search).get('piece');
+  const product=items.find(item=>item.id===productId);
+  if(!product)return;
+  openedLanding.current=true;
+  previousFocus.current=document.activeElement;
+  setSelected(product.id);
+  setPhoto(product.photo_count>1?product.photo_count-1:0);
+  setPanel('details');
+  trackActivity('product_view',product.id,0);
+ },[items]);
  const lines=items.filter(p=>cart[p.id]).map(p=>({...p,count:Math.min(cart[p.id],p.quantity)})).filter(p=>p.count>0);
  const count=lines.reduce((n,p)=>n+p.count,0),subtotal=lines.reduce((n,p)=>n+p.count*p.price_cents,0);
  useEffect(()=>{
@@ -125,9 +138,10 @@ export default function Shop(){
  <button ref={closeButton} type="button" className={s.secondary} style={{float:'right',marginLeft:12}} onClick={closePanel} aria-label="Close">Close ×</button>
  {panel==='details'&&selectedItem&&<>
  <h2 id="ap-dialog-title">{selectedItem.name}</h2>
+ <p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'} · Free US shipping</p>
  {selectedItem.photo_count>0&&<><JewelryPhoto key={selectedItem.id+':'+photo} product={selectedItem} index={photo} loading="eager" style={{width:'100%',maxHeight:'48vh',objectFit:'contain',display:'block',background:'#f3eee6'}}/>
  {selectedItem.photo_count>1&&<div className={s.actions}>{Array.from({length:selectedItem.photo_count},(_,i)=><button key={i} className={photo===i?s.button:s.secondary} aria-pressed={photo===i} onClick={()=>setPhoto(i)}>Photo {i+1}</button>)}</div>}</>}
- <p>{selectedItem.description}</p>{lengthPicker(selectedItem)}<p><strong>{money(selectedItem.price_cents)}</strong> · {selectedItem.quantity?'Available':'Sold out'}</p>
+ <p>{selectedItem.description}</p>{lengthPicker(selectedItem)}
  <button className={s.button} disabled={!selectedItem.quantity||paying} onClick={()=>inBag(selectedItem)?openPanel('bag'):add(selectedItem)}>{selectedItem.quantity&&inBag(selectedItem)?'View bag':'Add to bag'}</button>
  </>}
  {panel==='bag'&&<>
